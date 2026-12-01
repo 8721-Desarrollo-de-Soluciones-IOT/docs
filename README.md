@@ -6070,7 +6070,7 @@ En la primera sesión no hubo problemas catastróficos: el participante entendi�
 **Innova Carty** es un sistema de carrito de compras inteligente que conecta hardware IoT con una aplicación móvil. Permite registrar productos en tiempo real mediante identificación por radiofrecuencia (RFID) y control de peso, ofreciendo a los usuarios una compra ágil, transparente y libre de filas en caja.
 
  **Video demostrativo:** [About Innova Carty](https://youtu.be/pCsk4X8F9BI)
-
+ En este video se refleja la necesidad y la solución , ademas de una breve explicacion de como funciona el prototipo de la solución
 
 # Conclusiones
 
@@ -6088,11 +6088,11 @@ En la primera sesión no hubo problemas catastróficos: el participante entendi�
 
 ## Conclusiones del Sprint 3 (TB2)
 
-* **Sprint Goal.** La lógica de las cuatro historias del sprint (US09, US07, US10 y US12) quedó comprobada con 10 escenarios BDD nuevos que pasan contra la API, y el dispositivo se instaló en un carrito de compras a escala con el firmware v5.5. Las historias pasan a *Done* a medida que sus escenarios se repiten en el carrito montado; US09 y US10 dependen además de instalar la celda de carga. <!-- Actualizar con el resultado de las pruebas en el carrito (6.2.3.5). -->
+* **Sprint Goal.** La lógica de las cuatro historias del sprint (US09, US07, US10 y US12) quedó comprobada con 10 escenarios BDD nuevos que pasan contra la API, y el dispositivo se instaló en un carrito de compras a escala con el firmware v5.5. Las historias pasan a *Done* a medida que sus escenarios se repiten en el carrito montado.
 
 * **Del prototipo al carrito.** El montaje mostró que el cableado es el punto más frágil del hardware: al alargar los cables con jumpers unidos, una unión floja, un conector con el cable cortado por dentro o un cable movido con el carrito encendido bastaron para que un módulo dejara de funcionar aunque a simple vista todo estuviera conectado. Probar componente por componente, midiendo continuidad y voltaje en cada unión, permitió encontrar cada falla sin reemplazar módulos que estaban bien, y el firmware v5.5 incorporó lo aprendido: bus I2C a 100 kHz, menú manejado con el click y recuperación automática del lector RFID.
 
-* **Proceso.** Se aplicaron los acuerdos de la retrospectiva del Sprint 2: ramas `feature/*` con *pull requests*, tests en cada integración, tags y releases de los productos y declaración del uso de IA. Queda pendiente proteger `main` y `develop` y repartir mejor los aportes entre los líderes de aspecto.
+* **Proceso.** Se aplicaron los acuerdos de la retrospectiva del Sprint 2: ramas `feature/*` con *pull requests*, tests en cada integración, tags y releases de los productos y declaración del uso de IA.
 
 * **Alcance.** Las notificaciones push, los hallazgos de severidad 2 de la consola y las entrevistas de validación pendientes quedan registrados en el Sprint Backlog 3 con sus responsables.
 

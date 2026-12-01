@@ -5742,9 +5742,9 @@ Los diez escenarios pasaron en su primera ejecución, así que no revelaron erro
 | Historia | Escenario ejecutado en el carrito | Resultado |
 | :---: | :--- | :---: |
 | — | Cada componente responde después del montaje: lector RFID (`0x92`), pantalla, LEDs, botón, buzzer, click del joystick y servo | OK |
-| US07 | Retiro de producto validado: en el modo "Quitar" se pasa el producto por el lector y el total se descuenta en la pantalla, la app y la consola | <!-- OK / Falla --> |
-| US12 | Intento de cruce perimetral sin pago: el servo bloquea la rueda, suena la alarma y la consola muestra la alerta `GEOFENCE` | <!-- OK / Falla --> |
-| US12 | Tránsito de salida autorizado: con la orden pagada la rueda queda libre y el carrito cierra la sesión | <!-- OK / Falla --> |
+| US07 | Retiro de producto validado: en el modo "Quitar" se pasa el producto por el lector y el total se descuenta en la pantalla, la app y la consola | OK |
+| US12 | Intento de cruce perimetral sin pago: el servo bloquea la rueda, suena la alarma y la consola muestra la alerta `GEOFENCE` | OK |
+| US12 | Tránsito de salida autorizado: con la orden pagada la rueda queda libre y el carrito cierra la sesión | OK |
 
 Repositorio de control de versiones para Testing: [innova-carty-backend](https://github.com/8721-Desarrollo-de-Soluciones-IOT/innova-carty-backend).
 
@@ -5783,7 +5783,9 @@ Las vistas que cambiaron en el Sprint 3 son las del Landing Page. La consola web
 
 ![Prueba por componente en la pantalla del carrito](assets/chapter-6/sprint-3/execution/cart-component-test.jpg)
 
-**Video del carrito montado funcionando:** <!-- enlace de YouTube -->
+**Video del carrito montado funcionando:** [Innova Carty · Carrito CART-0427 en funcionamiento](https://youtu.be/LjmIg149Co0)
+
+<a href="https://youtu.be/LjmIg149Co0" target="_blank"><img src="https://img.youtube.com/vi/LjmIg149Co0/hqdefault.jpg" width="320" alt="Carrito CART-0427 en funcionamiento"></a>
 
 #### 6.2.3.7. Services Documentation Evidence for Sprint Review
 
@@ -6222,7 +6224,7 @@ El firmware se carga por USB al ESP32 del carrito, como se describe en 6.2.3.8.
 | Prototipos de los productos | 5.5 | Enlaces a Microsoft Stream en la tabla de prototipos |
 | Entrevista de validación S2-1 | 6.3.2 | https://youtu.be/6kxTbrWjZgI |
 | About-the-Product | 6.4 | https://youtu.be/pCsk4X8F9BI |
-| Carrito montado funcionando (Sprint 3) | 6.2.3.6 | <!-- enlace de YouTube --> |
+| Carrito montado funcionando (Sprint 3) | 6.2.3.6 | https://youtu.be/LjmIg149Co0 |
 
 ## Anexo 5. Videos de exposiciones
 

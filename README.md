@@ -5520,6 +5520,8 @@ Como en el Sprint 2, cada historia se descompuso en Engineering Tasks y se regis
 | | | CI de la app móvil con `flutter test` | 2 | Díaz Fiestas, Jorge Luis | Done |
 | | | Guía de contribución (GitFlow y Conventional Commits), CHANGELOG y versión 0.3.0 del backend y de la app | 4 | Díaz Fiestas, Jorge Luis | Done |
 | | | README de la app: compilación e instalación del APK y formatos de QR del carrito | 3 | Díaz Fiestas, Jorge Luis | Done |
+| | | Montaje del dispositivo en el carrito físico: cableado extendido con jumpers y prueba por componente (continuidad, voltaje y respuesta de cada módulo) | 8 | Díaz Fiestas, Jorge Luis | Done |
+| | | Firmware v5.5 para el carrito montado: pantalla a 100 kHz, joystick calibrado con menú por click y revisión periódica del lector RFID | 5 | Díaz Fiestas, Jorge Luis | Done |
 | | | Correcciones L1 a L6 del Landing Page (6.3.3) | 6 | Huanca Navarro, Gustavo Esau | Done |
 | | | Formulario de demo que confirma al instante y envía la solicitud en segundo plano | 3 | Huanca Navarro, Gustavo Esau | Done |
 | | | Publicar el APK v0.3.0 en GitHub Releases y enlazarlo desde el Landing Page | 3 | Huanca Navarro, Gustavo Esau | Done |
@@ -5532,6 +5534,8 @@ Como en el Sprint 2, cada historia se descompuso en Engineering Tasks y se regis
 
 **Total comprometido:** 26 SP (US09: 8, US07: 5, US10: 5, US12: 8).
 **Total completado (*Done*):** 0 SP. Las 26 SP están en *To Review* hasta la prueba con el carrito físico.
+
+**Nota sobre US09 y US10.** El dispositivo se montó en el carrito sin la celda de carga, que sigue desactivada en el firmware (`USAR_BALANZA = false`). Por eso la prueba física de US09 y US10 depende de instalar la celda; mientras tanto, estas dos historias quedan validadas solo con los acceptance tests contra la API (6.2.3.5).
 
 #### 6.2.3.4. Development Evidence for Sprint Review
 
@@ -5546,6 +5550,7 @@ En el Sprint 3 no se agregaron funcionalidades nuevas al código de producción 
 * **Landing Page:** correcciones L1 a L6 de la evaluación heurística (6.3.3). Los botones "Descarga la app" y el distintivo "Descargar APK" llevan a la última versión publicada de la app (L1); los distintivos de Google Play y App Store se muestran desactivados (L2); el formulario de demo envía la solicitud al correo del equipo con FormSubmit en lugar de guardarla en el navegador (L3); las cifras de Beneficios se presentan como metas del piloto (L4); el pie de página tiene los enlaces a Instagram y LinkedIn (L5); y el enlace a la consola indica que es para el personal de tienda (L6). Después se cambió el formulario para que confirme al instante y envíe la solicitud en segundo plano, porque el servicio de formularios tardaba varios segundos en responder.
 * **Web Console:** README con las funcionalidades, CHANGELOG y tag `v0.3.0`; el archivo local `.env.local` dejó de versionarse.
 * **Embedded Application:** el firmware v5.4, que ya incluye el modo "Quitar", la detección de la salida por BLE y el bloqueo de la rueda, se publicó en su repositorio el 18/11/2026 (commit `10794c7`, registrado en 6.2.2.4).
+* **Montaje en el carrito físico (firmware v5.5):** el dispositivo pasó de la protoboard a un carrito de supermercado de plástico, con los cables de cada módulo alargados con jumpers dupont. Cada componente se probó por separado con un sketch que muestra en la pantalla el estado de todos (versión del lector RFID, LEDs, botón, joystick y servo), midiendo continuidad y voltaje en cada unión. Así se encontraron las fallas del montaje: en la pantalla OLED, dos uniones flojas (SDA y VCC) hacían que le llegaran entre 1.4 y 1.9 V en lugar de 3.3 V; en el joystick, dos jumpers hembra defectuosos y un GND cortado dentro de su conector al enrollar el cable, con el que los ejes marcaban 4095 y el click no respondía; y en el lector RFID, al cambiar cables con el carrito encendido, el módulo se reinició y quedó con la antena apagada: seguía respondiendo su versión (`0x92`) pero no leía tags. Con lo encontrado se publicó el **firmware v5.5**: inicializa la pantalla a 100 kHz porque el bus I2C con cables largos es más sensible, calibra el centro del joystick al encender y, como los ejes del joystick mandan lecturas falsas, maneja el menú solo con el click (click para la siguiente opción y mantener 1 s para elegir), y revisa el lector RFID cada 5 segundos para volver a iniciarlo si su antena se apagó.
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -5570,6 +5575,7 @@ En el Sprint 3 no se agregaron funcionalidades nuevas al código de producción 
 | innova-carty-frontend-web-app | feature/gustavo | `00a0472` | docs: update readme features and add changelog | Sin cuerpo. Marcado con el tag `v0.3.0`. | 30/11/2026 |
 | innova-carty-frontend-web-app | feature/gustavo | `9f61cb1` | chore: stop tracking the local env file | Sin cuerpo. Quita `.env.local` del repositorio y lo agrega a `.gitignore`. Integrado con los PR #1 y #2. | 30/11/2026 |
 | innova-carty-backend | feature/gustavo | `6f889cc` | test: add acceptance tests for the sprint 3 user stories | Features en Gherkin de US07, US09, US10 y US12 y los *steps* "no hay una alerta abierta" e "historial del carrito"; la suite pasa de 20 a 30 escenarios. Integrado a `develop` y `main` con los PR #4 y #5. | 30/11/2026 |
+| innova-carty-embedded-app | feature/luis | <!-- hash --> | feat(cart): add firmware v5.5 for the mounted cart | Pantalla OLED a 100 kHz por los cables largos, calibración del joystick al encender, menú manejado con el click y revisión periódica del lector RFID. | 01/12/2026 |
 
 #### 6.2.3.5. Testing Suite Evidence for Sprint Review
 
@@ -5730,6 +5736,15 @@ Feature: Control perimetral y bloqueo por geofencing (US12)
 
 Los diez escenarios pasaron en su primera ejecución, así que no revelaron errores en la lógica del Sprint 2. Estas pruebas validan el backend; lo que falta comprobar en *To Review* es el comportamiento del carrito físico (lectura del retiro, celda de carga y traba de la rueda) con el mismo flujo.
 
+**Pruebas en el carrito montado.** Además de la suite automatizada, después del montaje se comprobó cada componente del carrito con el sketch de prueba y se ejecutaron a mano, con el carrito `CART-0427` montado, los escenarios de aceptación que no dependen de la celda de carga:
+
+| Historia | Escenario ejecutado en el carrito | Resultado |
+| :---: | :--- | :---: |
+| — | Cada componente responde después del montaje: lector RFID (`0x92`), pantalla, LEDs, botón, buzzer, click del joystick y servo | OK |
+| US07 | Retiro de producto validado: en el modo "Quitar" se pasa el producto por el lector y el total se descuenta en la pantalla, la app y la consola | <!-- OK / Falla --> |
+| US12 | Intento de cruce perimetral sin pago: el servo bloquea la rueda, suena la alarma y la consola muestra la alerta `GEOFENCE` | <!-- OK / Falla --> |
+| US12 | Tránsito de salida autorizado: con la orden pagada la rueda queda libre y el carrito cierra la sesión | <!-- OK / Falla --> |
+
 Repositorio de control de versiones para Testing: [innova-carty-backend](https://github.com/8721-Desarrollo-de-Soluciones-IOT/innova-carty-backend).
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
@@ -5758,6 +5773,16 @@ Las vistas que cambiaron en el Sprint 3 son las del Landing Page. La consola web
 **4. Pie de página.** Muestra los enlaces a Instagram y LinkedIn (L5) y el enlace "Consola de operaciones (personal de tienda)" (L6).
 
 ![Landing Page - Pie de página con redes sociales](assets/chapter-6/sprint-3/execution/landing-footer-social.png)
+
+**5. Carrito montado.** El dispositivo del Smart Cart instalado en el carrito de supermercado, con la pantalla y el joystick en el manubrio y las uniones de los cables fijadas con cinta.
+
+![Smart Cart montado en el carrito](assets/chapter-6/sprint-3/execution/cart-mounted.jpg)
+
+**6. Menú del carrito con firmware v5.5.** La barra superior indica "Clic:sig Mant:OK": el menú se navega con el click del joystick.
+
+![Menú del carrito montado](assets/chapter-6/sprint-3/execution/cart-oled-menu.jpg)
+
+**Video del carrito montado funcionando:** <!-- enlace de YouTube -->
 
 #### 6.2.3.7. Services Documentation Evidence for Sprint Review
 
@@ -5822,7 +5847,7 @@ En el Sprint 3 se volvió a desplegar el Landing Page y se publicó por primera 
 | Mobile App | `v0.3.0` | APK publicado en GitHub Releases el 30/11/2026 | https://github.com/8721-Desarrollo-de-Soluciones-IOT/innova-carty-mobile-app/releases/latest |
 | Web Console | `v0.3.0` | Sin cambios de código; sigue el despliegue del 10/11/2026 (`9cddb79`) | https://innova-carty-web-app.vercel.app/sign-in |
 | Web Services | `v0.3.0` + pruebas del Sprint 3 (`f35a7ab`) | Sin cambios de código de producción; Render responde `{"status":"UP"}` en `/actuator/health` (verificado el 30/11/2026) | https://innova-carty-backend.onrender.com/api/v1 |
-| Embedded App | v5.4 (`v0.3.0`) | Sin cambios de código; firmware publicado el 18/11/2026 | No aplica |
+| Embedded App | v5.5 (`v0.4.0`) | Firmware v5.5 cargado por USB en el ESP32 del carrito montado | No aplica |
 
 **Landing Page en Vercel**
 
@@ -5846,6 +5871,13 @@ Fecha (Lima)      Commit    Origen                         Entorno      Estado
 
 **Versionado.** Se crearon los tags `v0.3.0` en el Landing Page (`d24b1c8`), la Web Console (`00a0472`) y la app móvil (release v0.3.0). También se crearon los releases `v0.3.0` del backend (sobre `d9156cb`, cierre del Sprint 2) y del firmware (sobre `10794c7`, firmware v5.4) con sus notas de versión, y el firmware tiene ahora la rama `develop`.
 
+**Embedded Application en el carrito montado**
+
+1. El firmware v5.5 se integró con GitFlow: `feature/luis` → `develop` → `main` con *pull requests*, y se publicó el release `v0.4.0`.
+2. Se carga desde Arduino IDE (placa **ESP32 Dev Module**, particiones **Huge APP (3MB No OTA)**), con `secrets.h` al lado del `.ino` con las redes Wi-Fi y la `DEVICE_KEY`.
+3. Con todos los módulos conectados, la carga por USB se cortaba a la mitad ("No more data to read from the serial port") porque los picos de corriente reiniciaban la placa. Se resolvió bajando *Upload Speed* a 115200 y desconectando la alimentación del servo durante la carga.
+4. Después de la carga, el monitor serie muestra la calibración del joystick, la conexión Wi-Fi y el evento `BOOT` con "Firmware v5.5" aceptado por el backend.
+
 #### 6.2.3.9. Team Collaboration Insights during Sprint
 
 En el Sprint 3 (del 17/11/2026 al 30/11/2026) se aplicaron en parte los acuerdos de la retrospectiva del Sprint 2: los cambios de código se hicieron en ramas `feature/*` (`feature/luis` y `feature/gustavo`) y se integraron en `develop` y `main` con *pull requests*; se agregaron CI, guía de contribución, CHANGELOG y tags SemVer; y el uso del asistente de IA se declara abajo. En cambio, solo tres de los siete integrantes tienen commits en el periodo y los *pull requests* se integraron sin una revisión de otro integrante.
@@ -5865,7 +5897,7 @@ La tabla cuenta los commits del 17/11/2026 al 30/11/2026 en todas las ramas, sin
 
 | Integrante | GitHub Username | Aspecto que lidera | Aportes en el Sprint 3 | Commits en `docs` | Commits de código | PR integrados | Total de commits | % del total |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| Díaz Fiestas, Jorge Luis | LuisDiazpe | Backend: peso y retiros | CI del backend y de la app, guía de contribución, CHANGELOG y versión 0.3.0, README de la app y del backend, publicación del firmware v5.4; Student Outcome AV2 e insights del Sprint 2. | 1 | 17 (backend 9, app 7, firmware 1) | 8 (docs 4, backend 2, app 2) | 18 | 60,0 % |
+| Díaz Fiestas, Jorge Luis | LuisDiazpe | Backend: peso y retiros | CI del backend y de la app, guía de contribución, CHANGELOG y versión 0.3.0, README de la app y del backend, publicación del firmware v5.4; Student Outcome AV2 e insights del Sprint 2; montaje del dispositivo en el carrito y firmware v5.5; conclusiones del Sprint 3 y generales, bibliografía, Anexos 5 y 6 y Student Outcome TB2. | 1 | 17 (backend 9, app 7, firmware 1) | 8 (docs 4, backend 2, app 2) | 18 | 60,0 % |
 | Huanca Navarro, Gustavo Esau | petitavo | Firmware y bloqueo en la salida | Acceptance tests de US07, US09, US10 y US12; correcciones L1 a L6 y formulario del Landing Page; APK v0.3.0 en GitHub Releases; tags y `develop` de los productos; Sprint Planning 3, secciones 6.2.3.3 a 6.2.3.9 y evaluación heurística del Landing Page. | 2 | 5 (Landing 2, consola 2, backend 1) | 8 (Landing 4, consola 2, backend 2); el PR #72 de `docs` sigue abierto | 7 | 23,3 % |
 | Trillo Hernández, Anghel Melanie | AM27TH | Testing | Correcciones de la evaluación del AV2, Sprint Backlog 2 con Engineering Tasks, insights del Sprint 2, Project Report Collaboration Insights, conclusiones, bibliografía y anexos. | 5 | — | 2 (docs) | 5 | 16,7 % |
 | Berrocal Ramirez, Omar Christian | OmBRz | Mobile App, push y distribución | Sin commits en el periodo. | — | — | — | 0 | 0,0 % |
@@ -6154,4 +6186,3 @@ La app móvil se instala con el APK de Android y el firmware se carga por USB al
 | About-the-Product | 6.4 | https://youtu.be/pCsk4X8F9BI |
 
 <!-- PENDIENTE: Anexo 5. Videos de Exposiciones (AV1, TB1 y AV2) con su URL, y Anexo 6. Consentimientos de las entrevistas. -->
-

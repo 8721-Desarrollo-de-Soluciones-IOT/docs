@@ -5576,7 +5576,7 @@ En el Sprint 3 no se agregaron funcionalidades nuevas al código de producción 
 | innova-carty-frontend-web-app | feature/gustavo | `00a0472` | docs: update readme features and add changelog | Sin cuerpo. Marcado con el tag `v0.3.0`. | 30/11/2026 |
 | innova-carty-frontend-web-app | feature/gustavo | `9f61cb1` | chore: stop tracking the local env file | Sin cuerpo. Quita `.env.local` del repositorio y lo agrega a `.gitignore`. Integrado con los PR #1 y #2. | 30/11/2026 |
 | innova-carty-backend | feature/gustavo | `6f889cc` | test: add acceptance tests for the sprint 3 user stories | Features en Gherkin de US07, US09, US10 y US12 y los *steps* "no hay una alerta abierta" e "historial del carrito"; la suite pasa de 20 a 30 escenarios. Integrado a `develop` y `main` con los PR #4 y #5. | 30/11/2026 |
-| innova-carty-embedded-app | feature/luis | <!-- hash --> | feat(cart): add firmware v5.5 for the mounted cart | Pantalla OLED a 100 kHz por los cables largos, calibración del joystick al encender, menú manejado con el click y revisión periódica del lector RFID. | 01/12/2026 |
+| innova-carty-embedded-app | main | `fae2302` | feat(cart): add firmware v5.5 for the mounted cart | Pantalla OLED a 100 kHz por los cables largos, calibración del joystick al encender, menú manejado con el click y revisión periódica del lector RFID. | 30/11/2026 |
 
 #### 6.2.3.5. Testing Suite Evidence for Sprint Review
 
@@ -5874,7 +5874,7 @@ Fecha (Lima)      Commit    Origen                         Entorno      Estado
 
 **Embedded Application en el carrito montado**
 
-1. El firmware v5.5 se integró con GitFlow: `feature/luis` → `develop` → `main` con *pull requests*, y se publicó el release `v0.4.0`.
+1. El firmware v5.5 se subió a `main` (commit `fae2302`) y se publicó el release `v0.4.0`. Por la urgencia del montaje no pasó por `develop` con *pull request*, como sí lo hicieron los cambios del informe; queda como excepción a los acuerdos de 6.2.2.9.
 2. Se carga desde Arduino IDE (placa **ESP32 Dev Module**, particiones **Huge APP (3MB No OTA)**), con `secrets.h` al lado del `.ino` con las redes Wi-Fi y la `DEVICE_KEY`.
 3. Con todos los módulos conectados, la carga por USB se cortaba a la mitad ("No more data to read from the serial port") porque los picos de corriente reiniciaban la placa. Se resolvió bajando *Upload Speed* a 115200 y desconectando la alimentación del servo durante la carga.
 4. Después de la carga, el monitor serie muestra la calibración del joystick, la conexión Wi-Fi y el evento `BOOT` con "Firmware v5.5" aceptado por el backend.

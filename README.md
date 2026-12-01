@@ -108,7 +108,7 @@
 | 3       | 13/11/2026 | Paico Calderon, July Zelmira <br> Diaz Fiestas Jorge Luis <br> Huanca Navarro Gustavo Esau <br> Trillo Hernandez, Anghel Melanie <br> Crisanto Calle Deybbi Anderson | Avance 2 (AV2), Sprint 2: <br> **Paico:** Sprint Backlog 2 (6.2.2.3) y Video About-the-Product (6.4). <br> **Díaz:** correcciones del TB1 en 4.1.3.2, 5.1.2, 5.2.1, 5.6 y 6.2.1.7–6.2.1.9; capturas de despliegue e insights del Sprint 1; Validation Interviews (6.3.1 y 6.3.2) y tabla de contenido. <br> **Huanca:** Sprint Planning 2 (6.2.2.1), Aspect Leaders and Collaborators (6.2.2.2), Software Deployment Evidence (6.2.2.8) y Student Outcome AV2. <br> **Trillo:** Development, Testing Suite, Execution (consola y app móvil) y Services Documentation Evidence del Sprint 2 (6.2.2.4–6.2.2.7), numeración del capítulo VI, Student Outcome AV2 y conclusión general del AV2. <br> **Crisanto:** Evaluaciones según heurísticas (6.3.3) y Bibliografía de ingeniería de usabilidad. |
 | 4       | 18/11/2026 | Trillo Hernandez, Anghel Melanie <br> Diaz Fiestas Jorge Luis | Correcciones de la evaluación del AV2: <br> **Trillo:** carátula del AV2 con el nombre del equipo; texto de plantilla del análisis competitivo (2.1.1); datos de la entrevista 2 del Segmento 2 (2.2.2); Sprint Backlog 2 con Engineering Tasks, estimación en horas, estados y tablero de Trello (6.2.2.3); capturas de Insights del repositorio `docs` (6.2.2.9). <br> **Díaz:** TS03 (webhook de pagos), conteo de pruebas y tabla de commits del Sprint 2 en 6.2.2.4, 6.2.2.5, 6.2.2.7 y 6.2.2.8; firmware del carrito en `innova-carty-embedded-app`; Team Collaboration Insights del Sprint 2 (6.2.2.9) con la declaración de uso de IA; Student Outcome AV2. |
 | 5       | 18/11/2026 | Trillo Hernandez, Anghel Melanie | Project Report Collaboration Insights (commits y pull requests por integrante y entrega, con las capturas Contributors y Network del repositorio `docs`); Conclusiones del Sprint 2; Bibliografía de arquitectura, tecnologías y proceso (14 fuentes nuevas); Anexos con repositorios, productos desplegados, tableros y videos del proyecto. |
-| 6       | 30/11/2026 | Huanca Navarro Gustavo Esau | Trabajo Final (TB2), Sprint 3: Sprint Planning 3 (6.2.3.1) y Aspect Leaders and Collaborators (6.2.3.2). <br> Correcciones de la evaluación del AV2: evaluación heurística del Landing Page (6.3.3), captura de Swagger UI del Payment Webhook (TS03) en 6.2.2.7, retiro de la captura faltante del dashboard de Render en 6.2.2.8 y corrección de ortografía en la carátula y el Student Outcome. |
+| 6       | 30/11/2026 | Huanca Navarro Gustavo Esau | Trabajo Final (TB2), Sprint 3: Sprint Planning 3 (6.2.3.1), Aspect Leaders and Collaborators (6.2.3.2), Sprint Backlog 3 (6.2.3.3), evidencias de desarrollo, testing, ejecución, servicios y despliegue del Sprint 3 (6.2.3.4–6.2.3.8) y Team Collaboration Insights del Sprint 3 (6.2.3.9). <br> Correcciones de la evaluación del AV2: evaluación heurística del Landing Page (6.3.3), captura de Swagger UI del Payment Webhook (TS03) en 6.2.2.7, retiro de la captura faltante del dashboard de Render en 6.2.2.8 y corrección de ortografía en la carátula y el Student Outcome. |
 
 <div style="page-break-after: always;"></div>
 
@@ -301,6 +301,13 @@ La tabla cuenta los commits integrados en `main` del repositorio `docs`, sin con
   - [6.2.3. Sprint 3](#623-sprint-3)
     - [6.2.3.1. Sprint Planning 3](#6231-sprint-planning-3)
     - [6.2.3.2. Aspect Leaders and Collaborators](#6232-aspect-leaders-and-collaborators)
+    - [6.2.3.3. Sprint Backlog 3](#6233-sprint-backlog-3)
+    - [6.2.3.4. Development Evidence for Sprint Review](#6234-development-evidence-for-sprint-review)
+    - [6.2.3.5. Testing Suite Evidence for Sprint Review](#6235-testing-suite-evidence-for-sprint-review)
+    - [6.2.3.6. Execution Evidence for Sprint Review](#6236-execution-evidence-for-sprint-review)
+    - [6.2.3.7. Services Documentation Evidence for Sprint Review](#6237-services-documentation-evidence-for-sprint-review)
+    - [6.2.3.8. Software Deployment Evidence for Sprint Review](#6238-software-deployment-evidence-for-sprint-review)
+    - [6.2.3.9. Team Collaboration Insights during Sprint](#6239-team-collaboration-insights-during-sprint)
 - [6.3. Validation Interviews](#63-validation-interviews)
   - [6.3.1. Diseño de Entrevistas](#631-diseño-de-entrevistas)
   - [6.3.2. Registro de Entrevistas](#632-registro-de-entrevistas)
@@ -5477,6 +5484,414 @@ Para el Sprint 3 el equipo mantiene la organización por aspectos y que cada int
 * **Validation Interviews y videos:** coordinación de las entrevistas de ambos segmentos con usuarios reales, sus videos y los videos About-the-Product y About-the-Team.
 * **Testing:** unit tests y acceptance tests BDD de US09, US07, US10 y US12 (6.2.3.5).
 * **Despliegue:** nuevas versiones del backend en Render, de la consola y del Landing Page en Vercel, y tags SemVer con notas de versión.
+
+#### 6.2.3.3. Sprint Backlog 3
+
+El Sprint 3 se desarrolló del 17/11/2026 al 30/11/2026. Sus cuatro historias protegen la compra dentro de la tienda y se apoyan en la lógica que el backend y el firmware ya tenían desde el Sprint 2 (6.2.3.1). Por eso las tareas del sprint se concentraron en comprobar los criterios de aceptación de 3.1 con pruebas BDD, en cerrar la versión 0.3.0 de los productos y en corregir los hallazgos del Landing Page (6.3.3).
+
+| User Story ID | Título | Story Points | Asignado a | Estado |
+| :---: | :--- | :---: | :--- | :---: |
+| **US09** | Validación de Peso en Canasta contra Catálogo | 8 | Diaz Fiestas, Jorge Luis | To Review |
+| **US07** | Retiro y Descuento de Artículo de la Canasta | 5 | Diaz Fiestas, Jorge Luis | To Review |
+| **US10** | Detección de Retiro No Registrado de Productos | 5 | Diaz Fiestas, Jorge Luis | To Review |
+| **US12** | Control Perimetral y Bloqueo por Geofencing | 8 | Huanca Navarro, Gustavo Esau | To Review |
+
+Las cuatro historias quedan en *To Review*: su lógica funciona en el backend y en el firmware, y sus escenarios de aceptación pasan contra la API (6.2.3.5). Para pasarlas a *Done* falta repetir esos escenarios con el carrito físico `CART-0427` según las pruebas de aceptación del dispositivo (5.6) y grabarlos. Además, US10 depende de la notificación push al administrador, que no se implementó en este sprint.
+
+Como en el Sprint 2, cada historia se descompuso en Engineering Tasks y se registraron con los estados *To Do*, *In Process*, *To Review* y *Done*. Las tareas marcadas como "base del Sprint 2" ya estaban implementadas al iniciar el sprint y se verificaron con las pruebas de este sprint; la tabla muestra el estado al 30/11/2026.
+
+| Historia | SP | Engineering Task | Estimación (h) | Responsable | Estado |
+| :--- | :---: | :--- | :---: | :--- | :---: |
+| **US09** Validación de peso | 8 | Comparar el peso estable con el peso del catálogo y su tolerancia (5 % por producto, mínimo 30 g), pasar a `DISCREPANCY` y pausar el pago (`CartLifecycleService.checkWeight`; base del Sprint 2) | 6 | Díaz Fiestas, Jorge Luis | Done |
+| | | Acceptance tests de US09: peso dentro de la tolerancia, masa no identificada y vuelta a la normalidad | 4 | Huanca Navarro, Gustavo Esau | Done |
+| | | Prueba con el carrito `CART-0427` y video | 4 | Díaz Fiestas, Jorge Luis | To Do |
+| **US07** Retiro y descuento | 5 | Quitar el producto cuyo tag ya no se lee y recalcular total, cantidad y peso esperado (`syncItems`; base del Sprint 2) | 4 | Díaz Fiestas, Jorge Luis | Done |
+| | | Modo "Quitar" del firmware v5.4: el comprador pasa el producto por el lector para retirarlo (base del Sprint 2) | 4 | Díaz Fiestas, Jorge Luis | Done |
+| | | Acceptance tests de US07: retiro validado, total descontado en la app e historial del carrito | 4 | Huanca Navarro, Gustavo Esau | Done |
+| | | Prueba con el carrito `CART-0427` y video | 4 | Díaz Fiestas, Jorge Luis | To Do |
+| **US10** Retiro no registrado | 5 | Alerta `WEIGHT` y evento "g missing" cuando el peso baja sin una lectura RFID de retiro (base del Sprint 2) | 4 | Díaz Fiestas, Jorge Luis | Done |
+| | | Acceptance tests de US10: retiro sin lectura y retiro registrado por RFID | 4 | Huanca Navarro, Gustavo Esau | Done |
+| | | Notificación push de la alerta en la app del administrador (hallazgo 8 de 6.3.3) | 8 | Berrocal Ramirez, Omar Christian | To Do |
+| **US12** Bloqueo por geofencing | 8 | Bloquear el carrito sin pago al recibir `GEOFENCE`, alerta crítica y pago rechazado mientras esté bloqueado (`lockAtExit`; base del Sprint 2) | 6 | Huanca Navarro, Gustavo Esau | Done |
+| | | Firmware: detección de la salida por BLE, servo de la rueda y alarma (base del Sprint 2) | 6 | Huanca Navarro, Gustavo Esau | Done |
+| | | Acceptance tests de US12: cruce sin pago y salida autorizada | 4 | Huanca Navarro, Gustavo Esau | Done |
+| | | Prueba con el carrito `CART-0427` y video | 4 | Huanca Navarro, Gustavo Esau | To Do |
+| **Soporte del sprint** | 0 | CI del backend con los unit tests y acceptance tests en cada *push* y *pull request*, y reporte de Cucumber como artefacto | 4 | Díaz Fiestas, Jorge Luis | Done |
+| | | CI de la app móvil con `flutter test` | 2 | Díaz Fiestas, Jorge Luis | Done |
+| | | Guía de contribución (GitFlow y Conventional Commits), CHANGELOG y versión 0.3.0 del backend y de la app | 4 | Díaz Fiestas, Jorge Luis | Done |
+| | | README de la app: compilación e instalación del APK y formatos de QR del carrito | 3 | Díaz Fiestas, Jorge Luis | Done |
+| | | Correcciones L1 a L6 del Landing Page (6.3.3) | 6 | Huanca Navarro, Gustavo Esau | Done |
+| | | Formulario de demo que confirma al instante y envía la solicitud en segundo plano | 3 | Huanca Navarro, Gustavo Esau | Done |
+| | | Publicar el APK v0.3.0 en GitHub Releases y enlazarlo desde el Landing Page | 3 | Huanca Navarro, Gustavo Esau | Done |
+| | | Rama `develop`, tag `v0.3.0` y CHANGELOG en el Landing Page y la Web Console; sacar `.env.local` del repositorio de la consola | 3 | Huanca Navarro, Gustavo Esau | Done |
+| | | Tag `v0.3.0` en el backend y rama `develop` con tag en el firmware | 2 | Huanca Navarro, Gustavo Esau | Done |
+| | | Hallazgos de severidad 2 de la consola (6.3.3: 1, 3, 4, 5, 7, 9 y 10) | 8 | Crisanto Calle, Deybbi Anderson | To Do |
+| | | Entrevistas de validación pendientes (5 de 6) con sus videos | 10 | Paico Calderon, July Zelmira | To Do |
+| | | Video About-the-Team | 4 | Paico Calderon, July Zelmira | To Do |
+| | | Correcciones de la evaluación del AV2 en el informe | 6 | Trillo Hernández, Anghel Melanie; Díaz Fiestas, Jorge Luis; Huanca Navarro, Gustavo Esau | Done |
+
+**Total comprometido:** 26 SP (US09: 8, US07: 5, US10: 5, US12: 8).
+**Total completado (*Done*):** 0 SP. Las 26 SP están en *To Review* hasta la prueba con el carrito físico.
+
+#### 6.2.3.4. Development Evidence for Sprint Review
+
+En el Sprint 3 no se agregaron funcionalidades nuevas al código de producción del backend, la consola, la app ni el firmware: las cuatro historias usan la lógica que se construyó en el Sprint 2. El trabajo de código del sprint fue el siguiente:
+
+* **Backend (Web Services):** acceptance tests BDD de US07, US09, US10 y US12 (cuatro *features* en Gherkin y dos *steps* nuevos), integración continua que ejecuta los 49 tests del Sprint 2 en cada *push* y *pull request*, guía de contribución, CHANGELOG y versión 0.3.0. La lógica que prueban es la siguiente:
+  * **US09:** `checkWeight` compara el peso estable con el peso esperado de los productos leídos (tolerancia del catálogo, mínimo 30 g). Si sale de la tolerancia, el carrito pasa a `DISCREPANCY`, se abre una alerta `WEIGHT` y el pago responde `409`; al volver a la tolerancia, el carrito regresa a `IN_SESSION` y la alerta se resuelve.
+  * **US07:** `syncItems` quita el producto cuyo tag ya no se lee, recalcula el total y registra el evento `ITEM` en la historia del carrito; la app del comprador ve el total descontado en `GET /api/v1/me/cart`.
+  * **US10:** si el peso baja sin una lectura RFID de retiro, la alerta `WEIGHT` y el evento del carrito dicen "*X* g missing" (por ejemplo, "Weight -150 g missing").
+  * **US12:** con el evento `GEOFENCE`, un carrito sin pago queda `LOCKED`, se abre una alerta `GEOFENCE` de severidad `CRITICAL` y no se puede pagar hasta que un supervisor lo desbloquee; un carrito ya pagado no se bloquea y con `EXIT` cierra la sesión y vuelve a `AVAILABLE`.
+* **Mobile Application:** CI con `flutter test`, README con la compilación e instalación del APK y los formatos de QR del carrito, CHANGELOG y versión 0.3.0. El APK de esa versión se publicó en GitHub Releases (6.2.3.8).
+* **Landing Page:** correcciones L1 a L6 de la evaluación heurística (6.3.3). Los botones "Descarga la app" y el distintivo "Descargar APK" llevan a la última versión publicada de la app (L1); los distintivos de Google Play y App Store se muestran desactivados (L2); el formulario de demo envía la solicitud al correo del equipo con FormSubmit en lugar de guardarla en el navegador (L3); las cifras de Beneficios se presentan como metas del piloto (L4); el pie de página tiene los enlaces a Instagram y LinkedIn (L5); y el enlace a la consola indica que es para el personal de tienda (L6). Después se cambió el formulario para que confirme al instante y envíe la solicitud en segundo plano, porque el servicio de formularios tardaba varios segundos en responder.
+* **Web Console:** README con las funcionalidades, CHANGELOG y tag `v0.3.0`; el archivo local `.env.local` dejó de versionarse.
+* **Embedded Application:** el firmware v5.4, que ya incluye el modo "Quitar", la detección de la salida por BLE y el bloqueo de la rueda, se publicó en su repositorio el 18/11/2026 (commit `10794c7`, registrado en 6.2.2.4).
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| innova-carty-backend | feature/luis | `3ec5e9a` | docs(readme): add the TS03 webhook feature to the test suite description | Agrega la *feature* de TS03 a la descripción de la suite e indica su tamaño (29 unit tests y 20 escenarios). | 18/11/2026 |
+| innova-carty-backend | feature/luis | `ca38bd1` | docs(readme): add PAYMENT_WEBHOOK_SECRET to the Render variables | La variable ya estaba en `.env.example` y `render.yaml`, pero faltaba en la tabla de despliegue del README. | 18/11/2026 |
+| innova-carty-backend | feature/luis | `746f2ec` | docs(readme): add a curl example to try the payment webhook | Muestra la solicitud que envía el proveedor, los tres resultados posibles y las respuestas `401` y `409`. | 18/11/2026 |
+| innova-carty-backend | feature/luis | `c5ac715` | docs(readme): link the related repositories and the aspect leaders | Sin cuerpo. | 18/11/2026 |
+| innova-carty-backend | feature/luis | `8475bcb` | ci: run the unit and acceptance tests in the build workflow | El workflow empaquetaba la API con `-DskipTests`; ahora `mvn verify` ejecuta los 49 tests en cada *push* y *pull request*. | 18/11/2026 |
+| innova-carty-backend | feature/luis | `4f61aec` | ci: upload the Cucumber report as a build artifact | Sin cuerpo. | 18/11/2026 |
+| innova-carty-backend | feature/luis | `28d492d` | docs: add contributing guide with GitFlow and commit conventions | Sin cuerpo. | 18/11/2026 |
+| innova-carty-backend | feature/luis | `0018582` | docs: add changelog for version 0.3.0 (Sprint 2) | Added new features and fixes for Sprint 2. | 18/11/2026 |
+| innova-carty-backend | develop | `d57ca38` | chore(release): set the project version to 0.3.0 | Sin cuerpo. Integrado a `main` con los PR #2 y #3. | 18/11/2026 |
+| innova-carty-mobile-app | feature/luis | `c314411` | docs(readme): add the tests section | Add tests section to README with usage instructions. | 18/11/2026 |
+| innova-carty-mobile-app | feature/luis | `59a8f2c` | docs(readme): add build and install instructions for the Android APK | Sin cuerpo. | 18/11/2026 |
+| innova-carty-mobile-app | feature/luis | `8d02b46` | docs(readme): document the link and payment QR formats of the cart | Sin cuerpo. | 18/11/2026 |
+| innova-carty-mobile-app | feature/luis | `038547f` | ci: run the Flutter tests on every push and pull request | Sin cuerpo. | 18/11/2026 |
+| innova-carty-mobile-app | feature/luis | `8692fc7` | docs(readme): link the related repositories | Added related repositories section with links to backend, frontend, embedded app, and documentation. | 18/11/2026 |
+| innova-carty-mobile-app | feature/luis | `a0ff64c` | Create CHANGELOG.md | Sin cuerpo. | 18/11/2026 |
+| innova-carty-mobile-app | feature/luis | `4007ac2` | chore(release): set the app version to 0.3.0 for the Sprint 2 release | Sin cuerpo. Integrado a `main` con los PR #1 y #2. | 18/11/2026 |
+| innova-carty-landing-page | feature/gustavo | `8c9fbb9` | feat: add apk download, working demo form and social links | Correcciones L1 a L6 de 6.3.3. Integrado a `develop` y `main` con los PR #2 y #3. | 30/11/2026 |
+| innova-carty-landing-page | feature/gustavo | `6812e91` | feat: confirm demo requests right away and send them in the background | El formulario muestra la confirmación al instante y envía la solicitud en segundo plano; si el envío falla, la guarda y la reenvía en la siguiente visita. Integrado con los PR #4 y #5. | 30/11/2026 |
+| innova-carty-frontend-web-app | feature/gustavo | `00a0472` | docs: update readme features and add changelog | Sin cuerpo. Marcado con el tag `v0.3.0`. | 30/11/2026 |
+| innova-carty-frontend-web-app | feature/gustavo | `9f61cb1` | chore: stop tracking the local env file | Sin cuerpo. Quita `.env.local` del repositorio y lo agrega a `.gitignore`. Integrado con los PR #1 y #2. | 30/11/2026 |
+| innova-carty-backend | feature/gustavo | `6f889cc` | test: add acceptance tests for the sprint 3 user stories | Features en Gherkin de US07, US09, US10 y US12 y los *steps* "no hay una alerta abierta" e "historial del carrito"; la suite pasa de 20 a 30 escenarios. Integrado a `develop` y `main` con los PR #4 y #5. | 30/11/2026 |
+
+#### 6.2.3.5. Testing Suite Evidence for Sprint Review
+
+En el Sprint 3 se agregaron los Acceptance Tests de las cuatro historias del sprint con el mismo enfoque BDD del Sprint 2: los escenarios en Gherkin salen de los criterios de aceptación de 3.1, los *steps* en Java llaman a la API como el carrito (`X-Device-Key`), la app del comprador y la consola (JWT de `ADMIN`), y la base H2 en memoria se carga con los productos demo del prototipo (Leche entera 1 L, S/ 4.80 y 1030 g, tag `04414793C92A81`; Galletas de vainilla, S/ 2.50 y 150 g, tag `044D4593C92A81`). Se agregaron dos *steps* en `SmartCartSteps.java`: "no hay una alerta *tipo* abierta para el carrito" y "el historial del carrito registra un evento *tipo*". Los Unit Tests del Sprint 2 sobre `CartLifecycleService` ya cubren las reglas que usan estas historias (quitar el producto que ya no se lee, discrepancia de peso y bloqueo por geofence), por lo que no se agregaron unit tests nuevos.
+
+Con `mvn test` la suite del backend ejecuta **59 tests sin fallas**: 20 unit tests de `CartLifecycleServiceTest`, 9 de `PaymentServiceTest` y **30 escenarios de Cucumber** (20 del Sprint 2 y 10 del Sprint 3). El workflow de GitHub Actions del backend (`8475bcb`) ejecuta la misma suite en cada *push* y *pull request*, y la app móvil ejecuta `flutter test` (`038547f`).
+
+![Reporte de Cucumber con los 30 escenarios](assets/chapter-6/sprint-3/testing/cucumber-report-summary.png)
+
+*Figura: `target/cucumber-report.html` después de `mvn test`: 30 escenarios, 100 % aprobados.*
+
+**US07** · `src/test/resources/features/us07_retiro_descuento_articulo.feature`
+
+```gherkin
+Feature: Retiro y descuento de artículo de la canasta (US07)
+  Como comprador moderno
+  Quiero retirar un artículo del carrito y que el total se descuente solo
+  Para prescindir de los productos que decido no llevar
+
+  Background:
+    Given un carrito inteligente nuevo conectado a la tienda
+    And el carrito reporta los siguientes tags RFID:
+      | tag            | cantidad |
+      | 04414793C92A81 | 1        |
+      | 044D4593C92A81 | 2        |
+
+  Scenario: Retiro de producto validado
+    When el carrito reporta los siguientes tags RFID:
+      | tag            | cantidad |
+      | 04414793C92A81 | 1        |
+      | 044D4593C92A81 | 1        |
+    And la celda de carga reporta un peso estable de 1180 g
+    Then el carrito tiene 2 productos y un total de S/ 7.30
+    And el carrito queda en estado "IN_SESSION"
+    And no hay una alerta "WEIGHT" abierta para el carrito
+
+  Scenario: El comprador ve el total descontado en la app
+    Given un comprador registrado en la app
+    And el comprador vincula el carrito escaneando su QR
+    When el carrito reporta los siguientes tags RFID:
+      | tag            | cantidad |
+      | 044D4593C92A81 | 2        |
+    And el comprador consulta su carrito
+    Then la app muestra 2 productos y un total de S/ 5.00
+
+  Scenario: El historial del carrito registra el retiro
+    When el carrito reporta los siguientes tags RFID:
+      | tag            | cantidad |
+      | 04414793C92A81 | 1        |
+    Then el carrito tiene 1 productos y un total de S/ 4.80
+    And el historial del carrito registra un evento "ITEM"
+```
+
+**US09** · `src/test/resources/features/us09_validacion_peso_catalogo.feature`
+
+```gherkin
+Feature: Validación de peso en canasta contra catálogo (US09)
+  Como administrador de operaciones
+  Quiero que el carrito compare el peso medido con el peso del catálogo
+  Para certificar que el producto ingresado es el que se registró
+
+  Background:
+    Given un carrito inteligente nuevo conectado a la tienda
+    And el carrito reporta los siguientes tags RFID:
+      | tag            | cantidad |
+      | 04414793C92A81 | 1        |
+      | 044D4593C92A81 | 2        |
+
+  Scenario: Peso coincidente dentro de tolerancia
+    When la celda de carga reporta un peso estable de 1340 g
+    Then el carrito queda en estado "IN_SESSION"
+    And no hay una alerta "WEIGHT" abierta para el carrito
+
+  Scenario: Discrepancia por masa no identificada
+    Given un comprador registrado en la app
+    And el comprador vincula el carrito escaneando su QR
+    When la celda de carga reporta un peso estable de 1530 g
+    Then el carrito queda en estado "DISCREPANCY"
+    And la consola muestra una alerta "WEIGHT" abierta para el carrito
+    When el comprador paga con "YAPE"
+    Then la respuesta tiene el código 409
+
+  Scenario: El carrito vuelve a la normalidad cuando se retira la masa no identificada
+    Given la celda de carga reporta un peso estable de 1530 g
+    When la celda de carga reporta un peso estable de 1330 g
+    Then el carrito queda en estado "IN_SESSION"
+    And no hay una alerta "WEIGHT" abierta para el carrito
+```
+
+**US10** · `src/test/resources/features/us10_retiro_no_registrado.feature`
+
+```gherkin
+Feature: Detección de retiro no registrado de productos (US10)
+  Como administrador de operaciones
+  Quiero que el carrito alerte si se retira mercancía sin pasar por la devolución
+  Para evitar manipulaciones indebidas en los pasillos
+
+  Background:
+    Given un carrito inteligente nuevo conectado a la tienda
+    And el carrito reporta los siguientes tags RFID:
+      | tag            | cantidad |
+      | 04414793C92A81 | 1        |
+      | 044D4593C92A81 | 2        |
+    And la celda de carga reporta un peso estable de 1330 g
+
+  Scenario: Disminución de peso sin lectura de baja
+    When la celda de carga reporta un peso estable de 1180 g
+    Then el carrito queda en estado "DISCREPANCY"
+    And la consola muestra una alerta "WEIGHT" abierta para el carrito
+    And el historial del carrito registra un evento "WEIGHT"
+
+  Scenario: El retiro registrado por RFID no genera alerta
+    When el carrito reporta los siguientes tags RFID:
+      | tag            | cantidad |
+      | 04414793C92A81 | 1        |
+      | 044D4593C92A81 | 1        |
+    And la celda de carga reporta un peso estable de 1180 g
+    Then el carrito queda en estado "IN_SESSION"
+    And no hay una alerta "WEIGHT" abierta para el carrito
+```
+
+**US12** · `src/test/resources/features/us12_bloqueo_geofencing.feature`
+
+```gherkin
+Feature: Control perimetral y bloqueo por geofencing (US12)
+  Como administrador de operaciones
+  Quiero que el carrito se bloquee si cruza la salida sin pago autorizado
+  Para impedir que una compra salga de la tienda sin pagar
+
+  Background:
+    Given un carrito inteligente nuevo conectado a la tienda
+    And un comprador registrado en la app
+    And el carrito reporta los siguientes tags RFID:
+      | tag            | cantidad |
+      | 04414793C92A81 | 1        |
+      | 044D4593C92A81 | 2        |
+    And el comprador vincula el carrito escaneando su QR
+
+  Scenario: Intento de cruce perimetral sin pago
+    When el carrito reporta el evento "GEOFENCE" en la zona "Salida"
+    Then el carrito queda en estado "LOCKED"
+    And la consola muestra una alerta "GEOFENCE" abierta para el carrito
+    And el historial del carrito registra un evento "GEOFENCE"
+    When el comprador paga con "YAPE"
+    Then la respuesta tiene el código 409
+
+  Scenario: Tránsito de salida autorizado
+    Given el comprador paga con "YAPE"
+    When el carrito reporta el evento "GEOFENCE" en la zona "Salida"
+    Then el carrito queda en estado "PAID"
+    And no hay una alerta "GEOFENCE" abierta para el carrito
+    When el carrito reporta el evento "EXIT" en la zona "Salida"
+    Then el carrito queda en estado "AVAILABLE"
+    And el historial del carrito registra un evento "EXIT"
+    When el administrador consulta las órdenes de compra del carrito
+    Then la orden aparece con estado "PAID", 2 líneas de producto y un total de S/ 9.80
+```
+
+Los diez escenarios pasaron en su primera ejecución, así que no revelaron errores en la lógica del Sprint 2. Estas pruebas validan el backend; lo que falta comprobar en *To Review* es el comportamiento del carrito físico (lectura del retiro, celda de carga y traba de la rueda) con el mismo flujo.
+
+Repositorio de control de versiones para Testing: [innova-carty-backend](https://github.com/8721-Desarrollo-de-Soluciones-IOT/innova-carty-backend).
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| innova-carty-backend | feature/luis | `8475bcb` | ci: run the unit and acceptance tests in the build workflow | El workflow empaquetaba la API con `-DskipTests`; ahora `mvn verify` ejecuta los tests en cada *push* y *pull request*. | 18/11/2026 |
+| innova-carty-backend | feature/luis | `4f61aec` | ci: upload the Cucumber report as a build artifact | Sin cuerpo. | 18/11/2026 |
+| innova-carty-mobile-app | feature/luis | `038547f` | ci: run the Flutter tests on every push and pull request | Sin cuerpo. | 18/11/2026 |
+| innova-carty-backend | feature/gustavo | `6f889cc` | test: add acceptance tests for the sprint 3 user stories | Features de US07, US09, US10 y US12 con sus *steps*; 30 escenarios y 59 tests sin fallas. | 30/11/2026 |
+
+#### 6.2.3.6. Execution Evidence for Sprint Review
+
+Las vistas que cambiaron en el Sprint 3 son las del Landing Page. La consola web y la app móvil no cambiaron: muestran las alertas `WEIGHT` y `GEOFENCE` y el total descontado con las mismas vistas del Sprint 2 (6.2.2.6). Las capturas se tomaron el 30/11/2026 sobre la versión de `main` que está en producción (commit `dbc4375`).
+
+**1. Hero con "Descarga la app".** El botón principal ya no lleva a una sección que dice "muy pronto": abre la página de la última versión de la app en GitHub Releases, donde está el APK de prueba (L1).
+
+![Landing Page - Hero con el botón Descarga la app](assets/chapter-6/sprint-3/execution/landing-hero-apk.png)
+
+**2. App para compradores.** El distintivo "Versión de prueba · Descargar APK" descarga la app, y los de Google Play y App Store se ven desactivados porque la app todavía no está en las tiendas (L2).
+
+![Landing Page - Distintivo Descargar APK y tiendas desactivadas](assets/chapter-6/sprint-3/execution/landing-app-apk.png)
+
+**3. Formulario de demo.** Al enviar la solicitud, la confirmación aparece al instante y la solicitud se envía en segundo plano al correo del equipo (L3). En la captura, la confirmación apareció 65 ms después de pulsar el botón, mientras el envío seguía en curso.
+
+![Landing Page - Confirmación del formulario de demo](assets/chapter-6/sprint-3/execution/landing-demo-form-ok.png)
+
+**4. Pie de página.** Muestra los enlaces a Instagram y LinkedIn (L5) y el enlace "Consola de operaciones (personal de tienda)" (L6).
+
+![Landing Page - Pie de página con redes sociales](assets/chapter-6/sprint-3/execution/landing-footer-social.png)
+
+#### 6.2.3.7. Services Documentation Evidence for Sprint Review
+
+El Sprint 3 no agregó endpoints: las cuatro historias usan los recursos que se documentaron en el Sprint 2 (6.2.2.7) y que siguen publicados en Swagger UI (https://innova-carty-backend.onrender.com/swagger-ui.html). La tabla resume cómo se usa cada uno en las historias del sprint.
+
+| Recurso | Acción | Verbo HTTP | Sintaxis de llamada | Uso en el Sprint 3 | User Story |
+| :--- | :--- | :---: | :--- | :--- | :---: |
+| Devices | Reportar tags RFID, peso, batería y zona | `PUT` | `/api/v1/devices/carts/{cartId}/state` | Un tag que ya no se lee quita el producto y descuenta su precio; un peso fuera de la tolerancia deja el carrito en `DISCREPANCY` | US07, US09, US10 |
+| Devices | Reportar un evento del carrito | `POST` | `/api/v1/devices/carts/{cartId}/events` | `GEOFENCE` bloquea un carrito sin pago (`LOCKED`); `EXIT` cierra la sesión de un carrito pagado | US12 |
+| Devices | Heartbeat del carrito | `GET` | `/api/v1/devices/carts/{cartId}` | El firmware consulta si el carrito está `LOCKED`, `DISCREPANCY` o `PAID` | US09, US12 |
+| Alerts | Alertas abiertas de un carrito | `GET` | `/api/v1/alerts?cartId={id}&status=OPEN` | Alertas `WEIGHT` (US09, US10) y `GEOFENCE` (US12) para la consola y la app del administrador | US09, US10, US12 |
+| Cart events | Historia del carrito | `GET` | `/api/v1/cart-events?cartId={id}` | Eventos `ITEM`, `WEIGHT`, `GEOFENCE` y `EXIT` | US07, US10, US12 |
+| My cart | Ver el carrito vinculado | `GET` | `/api/v1/me/cart` | La app ve el total descontado después de un retiro | US07 |
+| Payments | Pagar la sesión abierta | `POST` | `/api/v1/payments` | Responde `409` si el carrito está en `DISCREPANCY` o `LOCKED` | US09, US12 |
+
+![Swagger UI - Endpoints del carrito (Devices)](assets/chapter-6/sprint-3/services/swagger-devices.png)
+
+![Swagger UI - PUT /api/v1/devices/carts/{cartId}/state](assets/chapter-6/sprint-3/services/swagger-device-state.png)
+
+*Figuras: grupo Devices de Swagger UI y detalle del endpoint que reporta los tags, el peso, la batería y la zona del carrito (backend ejecutado localmente con la versión del 30/11/2026).*
+
+**Ejemplo de ejecución (US10).** Con el backend ejecutado localmente (`java -jar target/app.jar`, base H2 con los datos demo), un carrito con 1 Leche y 2 Galletas (1330 g) reporta 1180 g sin que el lector registre un retiro:
+
+```text
+$ curl -X PUT /api/v1/devices/carts/CART-0901/state  (mismos tags, 1180 g)
+{"cartId":"CART-0901","status":"DISCREPANCY","sessionId":"ORD-20261130-185458-0901","shopper":"Guest","itemsCount":3,"total":9.8,"budget":0.0,"paid":false,"locked":false}
+
+$ curl "/api/v1/alerts?cartId=CART-0901&status=OPEN"
+[{"id":22,"cartId":"CART-0901","type":"WEIGHT","severity":"WARNING","title":"Weight discrepancy · payment paused",
+  "description":"CART-0901 measured 1180 g, expected 1330 g (±106 g).","zone":"Pasillo 3","status":"OPEN"}]
+
+$ curl "/api/v1/cart-events?cartId=CART-0901"
+[{"type":"WEIGHT","title":"Weight -150 g missing","detail":"Payment paused","tone":"WARNING"},
+ {"type":"ITEM","title":"+1 Leche entera 1 L, +2 Galletas de vainilla","detail":"3 items · S/ 9.80","tone":"INFO"}, ...]
+```
+
+**Ejemplo de ejecución (US12).** El mismo carrito sin pagar llega a la salida:
+
+```text
+$ curl -X POST /api/v1/devices/carts/CART-0902/events  {"type":"GEOFENCE","zone":"Salida"}
+{"cartId":"CART-0902","status":"LOCKED","sessionId":"ORD-20261130-185505-0902","shopper":"Guest","itemsCount":3,"total":9.8,"budget":0.0,"paid":false,"locked":true}
+
+$ curl "/api/v1/alerts?cartId=CART-0902&status=OPEN"
+[{"id":23,"cartId":"CART-0902","type":"GEOFENCE","severity":"CRITICAL","title":"Geofence breach · wheels locked",
+  "description":"CART-0902 reached Salida with order unpaid (S/ 9.80, 3 items).","zone":"Salida","status":"OPEN"}]
+```
+
+**Commits relacionados con la documentación de los servicios**
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| innova-carty-backend | feature/luis | `ca38bd1` | docs(readme): add PAYMENT_WEBHOOK_SECRET to the Render variables | La variable ya estaba en `.env.example` y `render.yaml`, pero faltaba en la tabla de despliegue del README. | 18/11/2026 |
+| innova-carty-backend | feature/luis | `746f2ec` | docs(readme): add a curl example to try the payment webhook | Muestra la solicitud que envía el proveedor, los tres resultados posibles y las respuestas `401` y `409`. | 18/11/2026 |
+
+#### 6.2.3.8. Software Deployment Evidence for Sprint Review
+
+En el Sprint 3 se volvió a desplegar el Landing Page y se publicó por primera vez un build de la app móvil que cualquiera puede descargar. El backend y la consola no tuvieron cambios de código de producción, así que mantienen sus despliegues del Sprint 2.
+
+| Producto | Versión | Despliegue en el Sprint 3 | URL pública |
+| :--- | :--- | :--- | :--- |
+| Landing Page | `v0.3.0` + cambios del Sprint 3 (`dbc4375`) | Dos despliegues de producción en Vercel el 30/11/2026 | https://innova-carty-landing-page.vercel.app/ |
+| Mobile App | `v0.3.0` | APK publicado en GitHub Releases el 30/11/2026 | https://github.com/8721-Desarrollo-de-Soluciones-IOT/innova-carty-mobile-app/releases/latest |
+| Web Console | `v0.3.0` | Sin cambios de código; sigue el despliegue del 10/11/2026 (`9cddb79`) | https://innova-carty-web-app.vercel.app/sign-in |
+| Web Services | `v0.3.0` + pruebas del Sprint 3 (`f35a7ab`) | Sin cambios de código de producción; Render responde `{"status":"UP"}` en `/actuator/health` (verificado el 30/11/2026) | https://innova-carty-backend.onrender.com/api/v1 |
+| Embedded App | v5.4 (`v0.3.0`) | Sin cambios de código; firmware publicado el 18/11/2026 | No aplica |
+
+**Landing Page en Vercel**
+
+1. Los cambios se integraron con GitFlow: `feature/gustavo` → `develop` (PR #2 y #4) → `main` (PR #3 y #5).
+2. Cada integración en `main` generó un despliegue de producción del proyecto `innova-carty-landing-page` en Vercel desde el repositorio de la organización:
+
+```text
+Fecha (Lima)      Commit    Origen                         Entorno      Estado
+30/11/2026 15:11  c6bf2c1   main (PR #3, correcciones L1–L6) Production   Ready
+30/11/2026 15:35  dbc4375   main (PR #5, formulario al instante) Production   Ready
+```
+
+3. En `assets/js/config.js` se configuran el enlace de descarga (`appDownloadUrl`, la última versión publicada de la app), el servicio que recibe las solicitudes de demo (`demoFormEndpoint`, FormSubmit) y las redes sociales (`socialLinks`). Se verificó en la URL pública que el botón "Descarga la app" abre la página del APK y que las solicitudes de prueba enviadas desde el formulario llegaron al correo configurado en FormSubmit.
+
+**Mobile Application en GitHub Releases**
+
+1. El Sprint 2 había previsto distribuir la app con Firebase App Distribution (6.2.2.8). En el Sprint 3 se usó GitHub Releases, porque el APK queda junto al código y al tag de la versión, y se descarga sin invitación ni cuenta, que es lo que necesita el enlace público del Landing Page.
+2. Se creó el release **Innova Carty v0.3.0** con el tag `v0.3.0` sobre `main` y el archivo `innova-carty-v0.3.0.apk` (66,9 MB), publicado el 30/11/2026 a las 15:16 (hora de Lima).
+3. La dirección `/releases/latest` redirige siempre a la última versión, por lo que el Landing Page no se tiene que cambiar en cada release.
+4. La app se instala en Android habilitando la instalación desde fuentes desconocidas y apunta al backend en Render.
+
+**Versionado.** Se crearon los tags `v0.3.0` en el Landing Page (`d24b1c8`), la Web Console (`00a0472`) y la app móvil (release v0.3.0). También se crearon los releases `v0.3.0` del backend (sobre `d9156cb`, cierre del Sprint 2) y del firmware (sobre `10794c7`, firmware v5.4) con sus notas de versión, y el firmware tiene ahora la rama `develop`.
+
+#### 6.2.3.9. Team Collaboration Insights during Sprint
+
+En el Sprint 3 (del 17/11/2026 al 30/11/2026) se aplicaron en parte los acuerdos de la retrospectiva del Sprint 2: los cambios de código se hicieron en ramas `feature/*` (`feature/luis` y `feature/gustavo`) y se integraron en `develop` y `main` con *pull requests*; se agregaron CI, guía de contribución, CHANGELOG y tags SemVer; y el uso del asistente de IA se declara abajo. En cambio, solo tres de los siete integrantes tienen commits en el periodo y los *pull requests* se integraron sin una revisión de otro integrante.
+
+| Repositorio | Producto | Insights |
+| :--- | :--- | :--- |
+| [docs](https://github.com/8721-Desarrollo-de-Soluciones-IOT/docs) | Informe del proyecto | [Contributors](https://github.com/8721-Desarrollo-de-Soluciones-IOT/docs/graphs/contributors) · [Network](https://github.com/8721-Desarrollo-de-Soluciones-IOT/docs/network) |
+| [innova-carty-backend](https://github.com/8721-Desarrollo-de-Soluciones-IOT/innova-carty-backend) | Web Services (Spring Boot) | [Contributors](https://github.com/8721-Desarrollo-de-Soluciones-IOT/innova-carty-backend/graphs/contributors) · [Network](https://github.com/8721-Desarrollo-de-Soluciones-IOT/innova-carty-backend/network) |
+| [innova-carty-frontend-web-app](https://github.com/8721-Desarrollo-de-Soluciones-IOT/innova-carty-frontend-web-app) | Web Console | [Contributors](https://github.com/8721-Desarrollo-de-Soluciones-IOT/innova-carty-frontend-web-app/graphs/contributors) · [Network](https://github.com/8721-Desarrollo-de-Soluciones-IOT/innova-carty-frontend-web-app/network) |
+| [innova-carty-mobile-app](https://github.com/8721-Desarrollo-de-Soluciones-IOT/innova-carty-mobile-app) | Mobile App (Flutter) | [Contributors](https://github.com/8721-Desarrollo-de-Soluciones-IOT/innova-carty-mobile-app/graphs/contributors) · [Network](https://github.com/8721-Desarrollo-de-Soluciones-IOT/innova-carty-mobile-app/network) |
+| [innova-carty-embedded-app](https://github.com/8721-Desarrollo-de-Soluciones-IOT/innova-carty-embedded-app) | Firmware del carrito (ESP32) | [Contributors](https://github.com/8721-Desarrollo-de-Soluciones-IOT/innova-carty-embedded-app/graphs/contributors) · [Network](https://github.com/8721-Desarrollo-de-Soluciones-IOT/innova-carty-embedded-app/network) |
+| [innova-carty-landing-page](https://github.com/8721-Desarrollo-de-Soluciones-IOT/innova-carty-landing-page) | Landing Page | [Contributors](https://github.com/8721-Desarrollo-de-Soluciones-IOT/innova-carty-landing-page/graphs/contributors) · [Network](https://github.com/8721-Desarrollo-de-Soluciones-IOT/innova-carty-landing-page/network) |
+
+**Commits del Sprint 3 por integrante**
+
+La tabla cuenta los commits del 17/11/2026 al 30/11/2026 en todas las ramas, sin contar los *merges*. Los *pull requests* integrados se cuentan en todos los repositorios.
+
+| Integrante | GitHub Username | Aspecto que lidera | Aportes en el Sprint 3 | Commits en `docs` | Commits de código | PR integrados | Total de commits | % del total |
+| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| Díaz Fiestas, Jorge Luis | LuisDiazpe | Backend: peso y retiros | CI del backend y de la app, guía de contribución, CHANGELOG y versión 0.3.0, README de la app y del backend, publicación del firmware v5.4; Student Outcome AV2 e insights del Sprint 2. | 1 | 17 (backend 9, app 7, firmware 1) | 8 (docs 4, backend 2, app 2) | 18 | 60,0 % |
+| Huanca Navarro, Gustavo Esau | petitavo | Firmware y bloqueo en la salida | Acceptance tests de US07, US09, US10 y US12; correcciones L1 a L6 y formulario del Landing Page; APK v0.3.0 en GitHub Releases; tags y `develop` de los productos; Sprint Planning 3, secciones 6.2.3.3 a 6.2.3.9 y evaluación heurística del Landing Page. | 2 | 5 (Landing 2, consola 2, backend 1) | 8 (Landing 4, consola 2, backend 2); el PR #72 de `docs` sigue abierto | 7 | 23,3 % |
+| Trillo Hernández, Anghel Melanie | AM27TH | Testing | Correcciones de la evaluación del AV2, Sprint Backlog 2 con Engineering Tasks, insights del Sprint 2, Project Report Collaboration Insights, conclusiones, bibliografía y anexos. | 5 | — | 2 (docs) | 5 | 16,7 % |
+| Berrocal Ramirez, Omar Christian | OmBRz | Mobile App, push y distribución | Sin commits en el periodo. | — | — | — | 0 | 0,0 % |
+| Pardo Chumpitazi, Kevin Patrick | Kevinyin11 | Despliegue | Sin commits en el periodo. | — | — | — | 0 | 0,0 % |
+| Paico Calderon, July Zelmira | u20211d760 | Validation Interviews y videos | Sin commits en el periodo. | — | — | — | 0 | 0,0 % |
+| Crisanto Calle, Deybbi Anderson | Dacc03 | Web Console y Landing Page | Sin commits en el periodo. | — | — | — | 0 | 0,0 % |
+| **Total** | | | | **8** | **22** | **18** | **30** | **100 %** |
+
+**Declaración de uso de un asistente de IA.** Según el acuerdo de 6.2.2.9, los commits hechos con ayuda del asistente de IA Claude (Anthropic) los hizo el integrante responsable desde su propia cuenta:
+
+| Integrante | Repositorio | Commits |
+| :--- | :--- | :--- |
+| Díaz Fiestas, Jorge Luis | innova-carty-backend | `3ec5e9a`, `ca38bd1`, `746f2ec`, `c5ac715` y `8475bcb`, con la etiqueta `Co-Authored-By` |
+| Huanca Navarro, Gustavo Esau | innova-carty-backend | `6f889cc` (acceptance tests del Sprint 3), con la etiqueta `Co-Authored-By` |
+| Huanca Navarro, Gustavo Esau | docs | Commit de las secciones 6.2.3.3 a 6.2.3.9, con la etiqueta `Co-Authored-By` |
+| Huanca Navarro, Gustavo Esau | innova-carty-landing-page, innova-carty-frontend-web-app, docs | `8c9fbb9`, `6812e91`, `00a0472`, `9f61cb1` y `0e9719b`. Se prepararon con el asistente, pero se subieron sin la etiqueta `Co-Authored-By`, por lo que se declaran aquí. |
+
+Cada responsable revisó y ejecutó estos cambios antes de subirlos: los acceptance tests se ejecutaron con `mvn test` (59 tests sin fallas) y los cambios del Landing Page se comprobaron en la URL pública.
+
+**Análisis.** En el Sprint 3 se registraron 30 commits: 22 en los repositorios de código y 8 en el informe. A diferencia del Sprint 2, todos los commits de código se hicieron desde cuentas de integrantes y casi todos en ramas `feature/*` que llegaron a `main` con *pull requests*; las excepciones son el firmware (`10794c7`, directo a `main`) y el cambio de versión del backend (`d57ca38`, directo a `develop`). Sin embargo, el trabajo se concentró en dos integrantes: Díaz Fiestas y Huanca Navarro hicieron el 83 % de los commits, y Berrocal, Pardo, Paico y Crisanto no tienen commits en el periodo, aunque lideran aspectos con tareas pendientes (notificaciones push, despliegue, entrevistas y hallazgos de la consola). Las historias del sprint quedaron en *To Review* y la meta del sprint no se cumplió por completo: faltan la prueba con el carrito físico y las notificaciones push.
+
+**Pendientes para el cierre del proyecto.**
+
+* Probar US07, US09, US10 y US12 con el carrito `CART-0427` y grabarlo para pasar las historias a *Done*.
+* Que cada líder de aspecto con tareas pendientes (notificaciones push, hallazgos de la consola, entrevistas y videos) las suba desde su cuenta en su rama `feature/*`, con *pull request* revisado por otro integrante.
+* Proteger `main` y `develop` en los seis repositorios para que la revisión del *pull request* sea obligatoria.
 
 ## 6.3. Validation Interviews
 

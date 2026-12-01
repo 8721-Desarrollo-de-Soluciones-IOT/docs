@@ -6073,6 +6073,28 @@ En la primera sesión no hubo problemas catastróficos: el participante entendi�
 
 # Conclusiones
 
+## Conclusiones generales
+
+* **Problema y solución.** Innova Carty partió de tres fricciones que las entrevistas confirmaron en supermercados de Lima: las filas en caja, la falta de visibilidad del gasto durante la compra y el riesgo de pérdidas que preocupa al administrador. La solución final las aborda con cinco productos integrados: un carrito con ESP32 que registra los productos por RFID y bloquea la salida sin pago, Web Services en Spring Boot, una consola web para el personal de tienda, una app móvil para el comprador y el administrador, y un Landing Page con llamadas a la acción para cada segmento, que ya permite descargar la app.
+
+* **Arquitectura IoT.** La división entre el dispositivo (edge) y la nube resultó adecuada para el problema: el carrito decide en local lo que no puede esperar a la red (mostrar la compra, bloquear la rueda en la salida, recuperar su estado tras un reinicio) y la nube concentra lo que comparten los tres clientes (sesión de compra, pagos, alertas y auditoría). El contrato del carrito con la API, autenticado con `X-Device-Key`, se mantuvo estable del Sprint 2 al Sprint 3, por lo que llevar el prototipo a un carrito real no requirió cambios en los servicios.
+
+* **Diseño guiado por el dominio.** Los cuatro bounded contexts del Capítulo IV (Smart Shopping, Payment & Checkout, Catalog & Pricing y Operations & Security) se trasladaron casi sin cambios a los paquetes del backend, y el lenguaje ubicuo (sesión de compra, discrepancia de peso, bloqueo por geofencing) es el mismo en el informe, el código, la consola y la app. Por eso las historias del Sprint 3 se pudieron comprobar con acceptance tests sobre la lógica que ya existía.
+
+* **Calidad y proceso.** Los tests escritos a partir de los criterios de aceptación detectaron un error real en el Sprint 2 y, desde el Sprint 3, la suite de 59 tests corre en cada *pull request*. En proceso, el proyecto pasó de subir código directamente a `main` a integrarlo con GitFlow, tags y notas de versión; queda como lección que el liderazgo por aspectos solo funciona si cada líder sube sus avances a tiempo.
+
+* **Limitaciones y siguientes pasos.** La versión final es un prototipo funcional de un solo carrito. Para un piloto en tienda faltan: instalar la celda de carga en el carrito para validar físicamente US09 y US10; reemplazar el pago simulado por el *sandbox* de una pasarela real conectado al webhook de TS03; agregar las notificaciones push y los reportes por fecha que pidieron los administradores (6.3.3); y pasar el cableado con jumpers a una placa con conectores con seguro y una caja cerrada, resistente a la vibración y a la manipulación.
+
+## Conclusiones del Sprint 3 (TB2)
+
+* **Sprint Goal.** La lógica de las cuatro historias del sprint (US09, US07, US10 y US12) quedó comprobada con 10 escenarios BDD nuevos que pasan contra la API, y el dispositivo se instaló en un carrito de supermercado real con el firmware v5.5. Las historias pasan a *Done* a medida que sus escenarios se repiten en el carrito montado; US09 y US10 dependen además de instalar la celda de carga. <!-- Actualizar con el resultado de las pruebas en el carrito (6.2.3.5). -->
+
+* **Del prototipo al carrito.** El montaje mostró que el cableado es el punto más frágil del hardware: al alargar los cables con jumpers unidos, una unión floja, un conector con el cable cortado por dentro o un cable movido con el carrito encendido bastaron para que un módulo dejara de funcionar aunque a simple vista todo estuviera conectado. Probar componente por componente, midiendo continuidad y voltaje en cada unión, permitió encontrar cada falla sin reemplazar módulos que estaban bien, y el firmware v5.5 incorporó lo aprendido: bus I2C a 100 kHz, menú manejado con el click y recuperación automática del lector RFID.
+
+* **Proceso.** Se aplicaron los acuerdos de la retrospectiva del Sprint 2: ramas `feature/*` con *pull requests*, tests en cada integración, tags y releases de los productos y declaración del uso de IA. Queda pendiente proteger `main` y `develop` y repartir mejor los aportes entre los líderes de aspecto.
+
+* **Alcance.** Las notificaciones push, los hallazgos de severidad 2 de la consola y las entrevistas de validación pendientes quedan registrados en el Sprint Backlog 3 con sus responsables.
+
 ## Conclusiones del Sprint 2 (AV2)
 
 * **Sprint Goal.** El Sprint 2 cumplió su objetivo: el carrito `CART-0427` envía sus tags RFID y su peso al backend desplegado en Render, el comprador lo vincula desde la app móvil, ve el total, fija un presupuesto y paga con QR, y el administrador sigue el proceso desde la consola web con datos reales en lugar de la API fake. Se completaron los 39 Story Points comprometidos (6.2.2.3), casi el doble de los 20 del Sprint 1, gracias a que los repositorios, el flujo de trabajo y los despliegues ya estaban configurados.
@@ -6103,6 +6125,8 @@ En la primera sesión no hubo problemas catastróficos: el participante entendi�
 
 # Bibliografía
 
+Avia Semiconductor. (s. f.). *HX711: 24-bit analog-to-digital converter (ADC) for weigh scales* [Hoja de datos]. https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/hx711_english.pdf
+
 Brown, S. (s. f.). *The C4 model for visualising software architecture*. https://c4model.com
 
 Conventional Commits. (s. f.). *Conventional Commits 1.0.0*. https://www.conventionalcommits.org/en/v1.0.0/
@@ -6113,21 +6137,33 @@ Delgado De La Vega, F. L. (2026). *Impacto de la calidad del servicio sobre la s
 
 Driessen, V. (2010, 5 de enero). *A successful Git branching model*. https://nvie.com/posts/a-successful-git-branching-model/
 
+Espressif Systems. (s. f.). *Arduino-ESP32 documentation*. https://docs.espressif.com/projects/arduino-esp32/en/latest/
+
 Espressif Systems. (s. f.). *ESP32 series datasheet*. https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf
 
 Evans, E. (2003). *Domain-driven design: Tackling complexity in the heart of software*. Addison-Wesley.
 
 Flutter. (s. f.). *Flutter documentation*. https://docs.flutter.dev
 
+GitHub. (s. f.). *About releases*. GitHub Docs. https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases
+
 Gothelf, J., & Seiden, J. (2021). *Lean UX: Creating great products with agile teams* (3.ª ed.). O'Reilly Media.
 
 Nielsen, J. (1994). *Usability engineering*. Morgan Kaufmann. https://vtechworks.lib.vt.edu/bitstreams/46876dfe-d4b6-4a99-ab37-050bd93125d2/download
 
+NXP Semiconductors. (2016). *MFRC522: Standard performance MIFARE and NTAG frontend* (Rev. 3.9) [Hoja de datos]. https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf
+
+NXP Semiconductors. (2021). *UM10204: I2C-bus specification and user manual* (Rev. 7.0). https://www.nxp.com/docs/en/user-guide/UM10204.pdf
+
 OpenAPI Initiative. (2021). *OpenAPI Specification v3.1.0*. https://spec.openapis.org/oas/v3.1.0
+
+Preston-Werner, T. (s. f.). *Semantic Versioning 2.0.0*. https://semver.org/
 
 Render. (s. f.). *Render documentation*. https://render.com/docs
 
 Schwaber, K., & Sutherland, J. (2020). *The Scrum Guide*. https://scrumguides.org/scrum-guide.html
+
+Solomon Systech. (2008). *SSD1306: 128 x 64 dot matrix OLED/PLED segment/common driver with controller* (Rev. 1.1) [Hoja de datos]. https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf
 
 Spring. (s. f.). *Spring Boot reference documentation*. https://docs.spring.io/spring-boot/
 
@@ -6168,8 +6204,9 @@ Organización en GitHub: https://github.com/8721-Desarrollo-de-Soluciones-IOT
 | Web Console | https://innova-carty-web-app.vercel.app/sign-in |
 | Web Services | https://innova-carty-backend.onrender.com/api/v1 |
 | Documentación de la API (Swagger UI) | https://innova-carty-backend.onrender.com/swagger-ui.html |
+| App móvil (APK) | https://github.com/8721-Desarrollo-de-Soluciones-IOT/innova-carty-mobile-app/releases/latest |
 
-La app móvil se instala con el APK de Android y el firmware se carga por USB al ESP32 del carrito, como se describe en 6.2.2.8.
+El firmware se carga por USB al ESP32 del carrito, como se describe en 6.2.3.8.
 
 ## Anexo 3. Tableros de trabajo
 
@@ -6184,5 +6221,22 @@ La app móvil se instala con el APK de Android y el firmware se carga por USB al
 | Prototipos de los productos | 5.5 | Enlaces a Microsoft Stream en la tabla de prototipos |
 | Entrevista de validación S2-1 | 6.3.2 | https://youtu.be/6kxTbrWjZgI |
 | About-the-Product | 6.4 | https://youtu.be/pCsk4X8F9BI |
+| Carrito montado funcionando (Sprint 3) | 6.2.3.6 | <!-- enlace de YouTube --> |
 
-<!-- PENDIENTE: Anexo 5. Videos de Exposiciones (AV1, TB1 y AV2) con su URL, y Anexo 6. Consentimientos de las entrevistas. -->
+## Anexo 5. Videos de exposiciones
+
+| Entrega | Contenido | URL |
+| :--- | :--- | :--- |
+| AV1 | Capítulos I a IV | <!-- enlace --> |
+| TB1 | Capítulo V y Sprint 1 | <!-- enlace --> |
+| AV2 | Sprint 2, Validation Interviews y Video About-the-Product | <!-- enlace --> |
+| TB2 | Sprint 3 y versión final del producto | <!-- enlace --> |
+
+## Anexo 6. Consentimientos de las entrevistas
+
+Según la metodología de 6.3.1, antes de cada entrevista de validación se explicó al participante el propósito de la sesión y se le pidió su consentimiento para grabarla y usar sus respuestas solo con fines académicos. <!-- Verificar en cada video que el consentimiento consta al inicio; si hay formularios firmados, enlazarlos aquí. -->
+
+| Entrevista | Participante | Consentimiento |
+| :--- | :--- | :--- |
+| Validación S2-1 | Sebastián Ramírez | Verbal, al inicio de la grabación (https://youtu.be/6kxTbrWjZgI) |
+<!-- Agregar una fila por cada entrevista de validación realizada. -->

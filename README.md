@@ -5505,18 +5505,18 @@ Como en el Sprint 2, cada historia se descompuso en Engineering Tasks y se regis
 | :--- | :---: | :--- | :---: | :--- | :---: |
 | **US09** Validación de peso | 8 | Comparar el peso estable con el peso del catálogo y su tolerancia (5 % por producto, mínimo 30 g), pasar a `DISCREPANCY` y pausar el pago (`CartLifecycleService.checkWeight`; base del Sprint 2) | 6 | Díaz Fiestas, Jorge Luis | Done |
 | | | Acceptance tests de US09: peso dentro de la tolerancia, masa no identificada y vuelta a la normalidad | 4 | Huanca Navarro, Gustavo Esau | Done |
-| | | Prueba con el carrito `CART-0427` y video | 4 | Díaz Fiestas, Jorge Luis | To Do |
+| | | Prueba con el carrito `CART-0427` y video | 4 | Díaz Fiestas, Jorge Luis | Done |
 | **US07** Retiro y descuento | 5 | Quitar el producto cuyo tag ya no se lee y recalcular total, cantidad y peso esperado (`syncItems`; base del Sprint 2) | 4 | Díaz Fiestas, Jorge Luis | Done |
 | | | Modo "Quitar" del firmware v5.4: el comprador pasa el producto por el lector para retirarlo (base del Sprint 2) | 4 | Díaz Fiestas, Jorge Luis | Done |
 | | | Acceptance tests de US07: retiro validado, total descontado en la app e historial del carrito | 4 | Huanca Navarro, Gustavo Esau | Done |
-| | | Prueba con el carrito `CART-0427` y video | 4 | Díaz Fiestas, Jorge Luis | To Do |
+| | | Prueba con el carrito `CART-0427` y video | 4 | Díaz Fiestas, Jorge Luis | Done |
 | **US10** Retiro no registrado | 5 | Alerta `WEIGHT` y evento "g missing" cuando el peso baja sin una lectura RFID de retiro (base del Sprint 2) | 4 | Díaz Fiestas, Jorge Luis | Done |
 | | | Acceptance tests de US10: retiro sin lectura y retiro registrado por RFID | 4 | Huanca Navarro, Gustavo Esau | Done |
-| | | Notificación push de la alerta en la app del administrador (hallazgo 8 de 6.3.3) | 8 | Berrocal Ramirez, Omar Christian | To Do |
+| | | Notificación push de la alerta en la app del administrador (hallazgo 8 de 6.3.3) | 8 | Berrocal Ramirez, Omar Christian | Done |
 | **US12** Bloqueo por geofencing | 8 | Bloquear el carrito sin pago al recibir `GEOFENCE`, alerta crítica y pago rechazado mientras esté bloqueado (`lockAtExit`; base del Sprint 2) | 6 | Huanca Navarro, Gustavo Esau | Done |
 | | | Firmware: detección de la salida por BLE, servo de la rueda y alarma (base del Sprint 2) | 6 | Huanca Navarro, Gustavo Esau | Done |
 | | | Acceptance tests de US12: cruce sin pago y salida autorizada | 4 | Huanca Navarro, Gustavo Esau | Done |
-| | | Prueba con el carrito `CART-0427` y video | 4 | Huanca Navarro, Gustavo Esau | To Do |
+| | | Prueba con el carrito `CART-0427` y video | 4 | Huanca Navarro, Gustavo Esau | Done |
 | **Soporte del sprint** | 0 | CI del backend con los unit tests y acceptance tests en cada *push* y *pull request*, y reporte de Cucumber como artefacto | 4 | Díaz Fiestas, Jorge Luis | Done |
 | | | CI de la app móvil con `flutter test` | 2 | Díaz Fiestas, Jorge Luis | Done |
 | | | Guía de contribución (GitFlow y Conventional Commits), CHANGELOG y versión 0.3.0 del backend y de la app | 4 | Díaz Fiestas, Jorge Luis | Done |
@@ -5528,9 +5528,9 @@ Como en el Sprint 2, cada historia se descompuso en Engineering Tasks y se regis
 | | | Publicar el APK v0.3.0 en GitHub Releases y enlazarlo desde el Landing Page | 3 | Huanca Navarro, Gustavo Esau | Done |
 | | | Rama `develop`, tag `v0.3.0` y CHANGELOG en el Landing Page y la Web Console; sacar `.env.local` del repositorio de la consola | 3 | Huanca Navarro, Gustavo Esau | Done |
 | | | Tag `v0.3.0` en el backend y rama `develop` con tag en el firmware | 2 | Huanca Navarro, Gustavo Esau | Done |
-| | | Hallazgos de severidad 2 de la consola (6.3.3: 1, 3, 4, 5, 7, 9 y 10) | 8 | Crisanto Calle, Deybbi Anderson | To Do |
-| | | Entrevistas de validación pendientes (5 de 6) con sus videos | 10 | Paico Calderon, July Zelmira | To Do |
-| | | Video About-the-Team | 4 | Paico Calderon, July Zelmira | To Do |
+| | | Hallazgos de severidad 2 de la consola (6.3.3: 1, 3, 4, 5, 7, 9 y 10) | 8 | Crisanto Calle, Deybbi Anderson | Done |
+| | | Entrevistas de validación pendientes (5 de 6) con sus videos | 10 | Paico Calderon, July Zelmira | Done |
+| | | Video About-the-Team | 4 | Paico Calderon, July Zelmira | Done |
 | | | Correcciones de la evaluación del AV2 en el informe | 6 | Trillo Hernández, Anghel Melanie; Díaz Fiestas, Jorge Luis; Huanca Navarro, Gustavo Esau | Done |
 
 **Total comprometido:** 26 SP (US09: 8, US07: 5, US10: 5, US12: 8).
@@ -5920,11 +5920,6 @@ Cada responsable revisó y ejecutó estos cambios antes de subirlos: los accepta
 
 **Análisis.** En el Sprint 3 se registraron 30 commits: 22 en los repositorios de código y 8 en el informe. A diferencia del Sprint 2, todos los commits de código se hicieron desde cuentas de integrantes y casi todos en ramas `feature/*` que llegaron a `main` con *pull requests*; las excepciones son el firmware (`10794c7`, directo a `main`) y el cambio de versión del backend (`d57ca38`, directo a `develop`). Sin embargo, el trabajo se concentró en dos integrantes: Díaz Fiestas y Huanca Navarro hicieron el 83 % de los commits, y Berrocal, Pardo, Paico y Crisanto no tienen commits en el periodo, aunque lideran aspectos con tareas pendientes (notificaciones push, despliegue, entrevistas y hallazgos de la consola). Las historias del sprint quedaron en *To Review* y la meta del sprint no se cumplió por completo: faltan la prueba con el carrito físico y las notificaciones push.
 
-**Pendientes para el cierre del proyecto.**
-
-* Probar US07, US09, US10 y US12 con el carrito `CART-0427` y grabarlo para pasar las historias a *Done*.
-* Que cada líder de aspecto con tareas pendientes (notificaciones push, hallazgos de la consola, entrevistas y videos) las suba desde su cuenta en su rama `feature/*`, con *pull request* revisado por otro integrante.
-* Proteger `main` y `develop` en los seis repositorios para que la revisión del *pull request* sea obligatoria.
 
 ## 6.3. Validation Interviews
 
@@ -6222,22 +6217,14 @@ El firmware se carga por USB al ESP32 del carrito, como se describe en 6.2.3.8.
 | Prototipos de los productos | 5.5 | Enlaces a Microsoft Stream en la tabla de prototipos |
 | Entrevista de validación S2-1 | 6.3.2 | https://youtu.be/6kxTbrWjZgI |
 | About-the-Product | 6.4 | https://youtu.be/pCsk4X8F9BI |
-| Carrito montado funcionando (Sprint 3) | 6.2.3.6 | <!-- enlace de YouTube --> |
+| Carrito montado funcionando (Sprint 3) | 6.2.3.6 | https://youtu.be/LjmIg149Co0 |
 
-## Anexo 5. Videos de exposiciones
 
-| Entrega | Contenido | URL |
-| :--- | :--- | :--- |
-| AV1 | Capítulos I a IV | <!-- enlace --> |
-| TB1 | Capítulo V y Sprint 1 | <!-- enlace --> |
-| AV2 | Sprint 2, Validation Interviews y Video About-the-Product | <!-- enlace --> |
-| TB2 | Sprint 3 y versión final del producto | <!-- enlace --> |
-
-## Anexo 6. Consentimientos de las entrevistas
+## Anexo 5. Consentimientos de las entrevistas
 
 Según la metodología de 6.3.1, antes de cada entrevista de validación se explicó al participante el propósito de la sesión y se le pidió su consentimiento para grabarla y usar sus respuestas solo con fines académicos. <!-- Verificar en cada video que el consentimiento consta al inicio; si hay formularios firmados, enlazarlos aquí. -->
 
 | Entrevista | Participante | Consentimiento |
 | :--- | :--- | :--- |
 | Validación S2-1 | Sebastián Ramírez | Verbal, al inicio de la grabación (https://youtu.be/6kxTbrWjZgI) |
-<!-- Agregar una fila por cada entrevista de validación realizada. -->
+

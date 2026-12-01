@@ -5551,7 +5551,7 @@ En el Sprint 3 no se agregaron funcionalidades nuevas al código de producción 
 * **Landing Page:** correcciones L1 a L6 de la evaluación heurística (6.3.3). Los botones "Descarga la app" y el distintivo "Descargar APK" llevan a la última versión publicada de la app (L1); los distintivos de Google Play y App Store se muestran desactivados (L2); el formulario de demo envía la solicitud al correo del equipo con FormSubmit en lugar de guardarla en el navegador (L3); las cifras de Beneficios se presentan como metas del piloto (L4); el pie de página tiene los enlaces a Instagram y LinkedIn (L5); y el enlace a la consola indica que es para el personal de tienda (L6). Después se cambió el formulario para que confirme al instante y envíe la solicitud en segundo plano, porque el servicio de formularios tardaba varios segundos en responder.
 * **Web Console:** README con las funcionalidades, CHANGELOG y tag `v0.3.0`; el archivo local `.env.local` dejó de versionarse.
 * **Embedded Application:** el firmware v5.4, que ya incluye el modo "Quitar", la detección de la salida por BLE y el bloqueo de la rueda, se publicó en su repositorio el 18/11/2026 (commit `10794c7`, registrado en 6.2.2.4).
-* **Montaje en el carrito físico (firmware v5.5):** el dispositivo pasó de la protoboard a un carrito de supermercado de plástico, con los cables de cada módulo alargados con jumpers dupont. Cada componente se probó por separado con un sketch que muestra en la pantalla el estado de todos (versión del lector RFID, LEDs, botón, joystick y servo), midiendo continuidad y voltaje en cada unión. Así se encontraron las fallas del montaje: en la pantalla OLED, dos uniones flojas (SDA y VCC) hacían que le llegaran entre 1.4 y 1.9 V en lugar de 3.3 V; en el joystick, dos jumpers hembra defectuosos y un GND cortado dentro de su conector al enrollar el cable, con el que los ejes marcaban 4095 y el click no respondía; y en el lector RFID, al cambiar cables con el carrito encendido, el módulo se reinició y quedó con la antena apagada: seguía respondiendo su versión (`0x92`) pero no leía tags. Con lo encontrado se publicó el **firmware v5.5**: inicializa la pantalla a 100 kHz porque el bus I2C con cables largos es más sensible, calibra el centro del joystick al encender y, como los ejes del joystick mandan lecturas falsas, maneja el menú solo con el click (click para la siguiente opción y mantener 1 s para elegir), y revisa el lector RFID cada 5 segundos para volver a iniciarlo si su antena se apagó.
+* **Montaje en el carrito físico (firmware v5.5):** el dispositivo pasó de la protoboard a un carrito de compras a escala, de plástico, con los cables de cada módulo alargados con jumpers dupont. Cada componente se probó por separado con un sketch que muestra en la pantalla el estado de todos (versión del lector RFID, LEDs, botón, joystick y servo), midiendo continuidad y voltaje en cada unión. Así se encontraron las fallas del montaje: en la pantalla OLED, dos uniones flojas (SDA y VCC) hacían que le llegaran entre 1.4 y 1.9 V en lugar de 3.3 V; en el joystick, dos jumpers hembra defectuosos y un GND cortado dentro de su conector al enrollar el cable, con el que los ejes marcaban 4095 y el click no respondía; y en el lector RFID, al cambiar cables con el carrito encendido, el módulo se reinició y quedó con la antena apagada: seguía respondiendo su versión (`0x92`) pero no leía tags. Con lo encontrado se publicó el **firmware v5.5**: inicializa la pantalla a 100 kHz porque el bus I2C con cables largos es más sensible, calibra el centro del joystick al encender y, como los ejes del joystick mandan lecturas falsas, maneja el menú solo con el click (click para la siguiente opción y mantener 1 s para elegir), y revisa el lector RFID cada 5 segundos para volver a iniciarlo si su antena se apagó.
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -5576,7 +5576,7 @@ En el Sprint 3 no se agregaron funcionalidades nuevas al código de producción 
 | innova-carty-frontend-web-app | feature/gustavo | `00a0472` | docs: update readme features and add changelog | Sin cuerpo. Marcado con el tag `v0.3.0`. | 30/11/2026 |
 | innova-carty-frontend-web-app | feature/gustavo | `9f61cb1` | chore: stop tracking the local env file | Sin cuerpo. Quita `.env.local` del repositorio y lo agrega a `.gitignore`. Integrado con los PR #1 y #2. | 30/11/2026 |
 | innova-carty-backend | feature/gustavo | `6f889cc` | test: add acceptance tests for the sprint 3 user stories | Features en Gherkin de US07, US09, US10 y US12 y los *steps* "no hay una alerta abierta" e "historial del carrito"; la suite pasa de 20 a 30 escenarios. Integrado a `develop` y `main` con los PR #4 y #5. | 30/11/2026 |
-| innova-carty-embedded-app | feature/luis | <!-- hash --> | feat(cart): add firmware v5.5 for the mounted cart | Pantalla OLED a 100 kHz por los cables largos, calibración del joystick al encender, menú manejado con el click y revisión periódica del lector RFID. | 01/12/2026 |
+| innova-carty-embedded-app | main | `fae2302` | feat(cart): add firmware v5.5 for the mounted cart | Pantalla OLED a 100 kHz por los cables largos, calibración del joystick al encender, menú manejado con el click y revisión periódica del lector RFID. | 30/11/2026 |
 
 #### 6.2.3.5. Testing Suite Evidence for Sprint Review
 
@@ -5775,13 +5775,13 @@ Las vistas que cambiaron en el Sprint 3 son las del Landing Page. La consola web
 
 ![Landing Page - Pie de página con redes sociales](assets/chapter-6/sprint-3/execution/landing-footer-social.png)
 
-**5. Carrito montado.** El dispositivo del Smart Cart instalado en el carrito de supermercado, con la pantalla y el joystick en el manubrio y las uniones de los cables fijadas con cinta.
+**5. Carrito montado.** El dispositivo del Smart Cart instalado en un carrito de compras a escala: la pantalla y el joystick van en el manubrio, la protoboard con el ESP32 debajo y la alimentación con una batería portátil (power bank).
 
 ![Smart Cart montado en el carrito](assets/chapter-6/sprint-3/execution/cart-mounted.jpg)
 
-**6. Menú del carrito con firmware v5.5.** La barra superior indica "Clic:sig Mant:OK": el menú se navega con el click del joystick.
+**6. Prueba por componente en el carrito montado.** El sketch de prueba muestra en la pantalla del manubrio el estado de cada módulo: lector RFID conectado (`0x92`), último tag leído, LED encendido, botón, ejes y click del joystick y posición del servo.
 
-![Menú del carrito montado](assets/chapter-6/sprint-3/execution/cart-oled-menu.jpg)
+![Prueba por componente en la pantalla del carrito](assets/chapter-6/sprint-3/execution/cart-component-test.jpg)
 
 **Video del carrito montado funcionando:** <!-- enlace de YouTube -->
 
@@ -5874,7 +5874,7 @@ Fecha (Lima)      Commit    Origen                         Entorno      Estado
 
 **Embedded Application en el carrito montado**
 
-1. El firmware v5.5 se integró con GitFlow: `feature/luis` → `develop` → `main` con *pull requests*, y se publicó el release `v0.4.0`.
+1. El firmware v5.5 se subió a `main` (commit `fae2302`) y se publicó el release `v0.4.0`. Por la urgencia del montaje no pasó por `develop` con *pull request*, como sí lo hicieron los cambios del informe; queda como excepción a los acuerdos de 6.2.2.9.
 2. Se carga desde Arduino IDE (placa **ESP32 Dev Module**, particiones **Huge APP (3MB No OTA)**), con `secrets.h` al lado del `.ino` con las redes Wi-Fi y la `DEVICE_KEY`.
 3. Con todos los módulos conectados, la carga por USB se cortaba a la mitad ("No more data to read from the serial port") porque los picos de corriente reiniciaban la placa. Se resolvió bajando *Upload Speed* a 115200 y desconectando la alimentación del servo durante la carga.
 4. Después de la carga, el monitor serie muestra la calibración del joystick, la conexión Wi-Fi y el evento `BOOT` con "Firmware v5.5" aceptado por el backend.
@@ -6078,7 +6078,7 @@ En la primera sesión no hubo problemas catastróficos: el participante entendi�
 
 * **Problema y solución.** Innova Carty partió de tres fricciones que las entrevistas confirmaron en supermercados de Lima: las filas en caja, la falta de visibilidad del gasto durante la compra y el riesgo de pérdidas que preocupa al administrador. La solución final las aborda con cinco productos integrados: un carrito con ESP32 que registra los productos por RFID y bloquea la salida sin pago, Web Services en Spring Boot, una consola web para el personal de tienda, una app móvil para el comprador y el administrador, y un Landing Page con llamadas a la acción para cada segmento, que ya permite descargar la app.
 
-* **Arquitectura IoT.** La división entre el dispositivo (edge) y la nube resultó adecuada para el problema: el carrito decide en local lo que no puede esperar a la red (mostrar la compra, bloquear la rueda en la salida, recuperar su estado tras un reinicio) y la nube concentra lo que comparten los tres clientes (sesión de compra, pagos, alertas y auditoría). El contrato del carrito con la API, autenticado con `X-Device-Key`, se mantuvo estable del Sprint 2 al Sprint 3, por lo que llevar el prototipo a un carrito real no requirió cambios en los servicios.
+* **Arquitectura IoT.** La división entre el dispositivo (edge) y la nube resultó adecuada para el problema: el carrito decide en local lo que no puede esperar a la red (mostrar la compra, bloquear la rueda en la salida, recuperar su estado tras un reinicio) y la nube concentra lo que comparten los tres clientes (sesión de compra, pagos, alertas y auditoría). El contrato del carrito con la API, autenticado con `X-Device-Key`, se mantuvo estable del Sprint 2 al Sprint 3, por lo que llevar el prototipo de la protoboard a un carrito no requirió cambios en los servicios.
 
 * **Diseño guiado por el dominio.** Los cuatro bounded contexts del Capítulo IV (Smart Shopping, Payment & Checkout, Catalog & Pricing y Operations & Security) se trasladaron casi sin cambios a los paquetes del backend, y el lenguaje ubicuo (sesión de compra, discrepancia de peso, bloqueo por geofencing) es el mismo en el informe, el código, la consola y la app. Por eso las historias del Sprint 3 se pudieron comprobar con acceptance tests sobre la lógica que ya existía.
 
@@ -6088,7 +6088,7 @@ En la primera sesión no hubo problemas catastróficos: el participante entendi�
 
 ## Conclusiones del Sprint 3 (TB2)
 
-* **Sprint Goal.** La lógica de las cuatro historias del sprint (US09, US07, US10 y US12) quedó comprobada con 10 escenarios BDD nuevos que pasan contra la API, y el dispositivo se instaló en un carrito de supermercado real con el firmware v5.5. Las historias pasan a *Done* a medida que sus escenarios se repiten en el carrito montado; US09 y US10 dependen además de instalar la celda de carga. <!-- Actualizar con el resultado de las pruebas en el carrito (6.2.3.5). -->
+* **Sprint Goal.** La lógica de las cuatro historias del sprint (US09, US07, US10 y US12) quedó comprobada con 10 escenarios BDD nuevos que pasan contra la API, y el dispositivo se instaló en un carrito de compras a escala con el firmware v5.5. Las historias pasan a *Done* a medida que sus escenarios se repiten en el carrito montado; US09 y US10 dependen además de instalar la celda de carga. <!-- Actualizar con el resultado de las pruebas en el carrito (6.2.3.5). -->
 
 * **Del prototipo al carrito.** El montaje mostró que el cableado es el punto más frágil del hardware: al alargar los cables con jumpers unidos, una unión floja, un conector con el cable cortado por dentro o un cable movido con el carrito encendido bastaron para que un módulo dejara de funcionar aunque a simple vista todo estuviera conectado. Probar componente por componente, midiendo continuidad y voltaje en cada unión, permitió encontrar cada falla sin reemplazar módulos que estaban bien, y el firmware v5.5 incorporó lo aprendido: bus I2C a 100 kHz, menú manejado con el click y recuperación automática del lector RFID.
 
